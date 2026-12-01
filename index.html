@@ -1112,9 +1112,9 @@ function C2(p){const c=p.c2;return `<div class="c2">
   <div class="c2-live c2-posts rv"><p class="kicker">Posts for the same idea</p></div></div>`}
 /* the before/after: the line follows the pointer (mouse: on hover; touch: on drag), and eases there; it slides in once when first seen */
 function C2INIT(root,scroller){root.querySelectorAll('.c2-duel').forEach(el=>{const v=el.querySelector('video'),im=el.querySelector('.c2-long'),H=+el.dataset.h,N=+el.dataset.n,L=JSON.parse(el.dataset.l),R=JSON.parse(el.dataset.r),sl=el.querySelector('.c2-side:not(.is-a) .c2-st'),sr=el.querySelector('.is-a .c2-st'),kk=el.querySelector('.c2-k'),pb=el.querySelector('.c2-bar u');
-  /* the recording's own timeline: .8 s still, then N times (1 s scroll of one screen + .55 s rest), 2.2 s rest at the end; the left page is moved by the same rule, so both are always at the same scroll */
-  const E=u=>u*u*(3-2*u),yAt=t=>{t-=.8;if(t<=0)return 0;const k=Math.min(N-1,Math.floor(t/1.55)),u=Math.min(1,(t-k*1.55)/1);return 900*(k+E(Math.max(0,u)))},pick=(a,y)=>{let s=a[0][1];a.forEach(x=>{if(y>=x[0])s=x[1]});return s};
-  let on=0,lastL='',lastR='';const tick=()=>{if(!el.isConnected)return;const y=yAt(v.currentTime||0);im.style.transform=`translateY(${-y/H*100}%)`;kk.textContent=Math.round(y/900);pb.style.transform=`scaleX(${y/(900*N)})`;
+  /* the recording's own timeline: half a second still, then one unbroken calm scroll of N screens in 27 s (soft start and stop); the left page is moved by the same rule, so both are always at the same scroll */
+  const A=.06,S=u=>u<A?u*u/(2*A*(1-A)):u>1-A?1-(1-u)*(1-u)/(2*A*(1-A)):(u-A/2)/(1-A),yAt=t=>900*N*S(Math.max(0,Math.min(1,(t-.5)/27))),pick=(a,y)=>{let s=a[0][1];a.forEach(x=>{if(y>=x[0])s=x[1]});return s};
+  let on=0,lastL='',lastR='';const tick=()=>{if(!el.isConnected)return;const y=yAt(v.currentTime||0);im.style.transform=`translateY(${-y/H*100}%)`;kk.textContent=Math.floor(y/900+.02);pb.style.transform=`scaleX(${y/(900*N)})`;
    const a=pick(L,y),b=pick(R,y);if(a!==lastL){sl.textContent=lastL=a}if(b!==lastR){sr.textContent=lastR=b}if(on)requestAnimationFrame(tick)};
   v.loop=true;tick();new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){if(!on){on=1;v.play().catch(()=>{});requestAnimationFrame(tick)}}else{on=0;v.pause()}}),{root:scroller,threshold:.3}).observe(el)});
  root.querySelectorAll('.c2-cmp').forEach(el=>{const a=el.querySelector('.c2-a'),h=el.querySelector('.c2-h');let x=1,t=1,raf=0,seen=0;
