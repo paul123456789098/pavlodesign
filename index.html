@@ -283,6 +283,35 @@ main{position:relative;z-index:2;background:var(--bg)}
 .ov-next .go{width:64px;height:64px;border-radius:50%;background:var(--ink);color:var(--bg);display:grid;place-items:center;font-size:24px;flex:none;transition:transform .5s var(--ease)}
 .ov-next:hover .go{transform:translateX(6px)}
 
+/* case study blocks inside an open project: the brief in four facts, then the directions that were dropped on the way to the one that shipped */
+.cs-facts{display:grid;grid-template-columns:repeat(4,1fr);border-top:1px solid var(--line);margin:0 0 clamp(40px,5vw,70px)}
+.cs-facts>div{padding:22px clamp(14px,1.6vw,26px) 0 0}
+.cs-facts>div+div{padding-left:clamp(14px,1.6vw,26px);border-left:1px solid var(--line)}
+.cs-facts dt{font-size:12px;font-weight:500;letter-spacing:.06em;text-transform:uppercase;color:var(--mute);margin-bottom:12px}
+.cs-facts dd{font-size:clamp(16px,1.25vw,19px);line-height:1.35;letter-spacing:-.01em;color:var(--ink);max-width:30ch}
+.cs-path{margin:clamp(70px,9vw,150px) 0 clamp(70px,9vw,150px)}
+.cs-head{display:grid;grid-template-columns:1.1fr 1fr;gap:0 clamp(24px,4vw,80px);align-items:end;margin-bottom:clamp(28px,3.4vw,52px)}
+.cs-head h3{font-size:clamp(30px,3.6vw,60px);font-weight:600;letter-spacing:-.045em;line-height:.98;grid-column:1}
+.cs-head .kicker{grid-column:1;grid-row:1;margin-bottom:18px}
+.cs-rounds{list-style:none;display:grid;grid-template-columns:repeat(4,1fr);gap:clamp(10px,1.2vw,18px)}
+.cs-r{position:relative;display:flex;flex-direction:column;min-height:clamp(320px,26vw,430px);padding:clamp(20px,1.8vw,30px);background:var(--card);border:1px solid var(--line)}
+.cs-n{font-size:clamp(56px,5.4vw,96px);font-weight:600;letter-spacing:-.06em;line-height:.8;color:transparent;-webkit-text-stroke:1px #3A3A40}
+.cs-st{position:absolute;top:clamp(20px,1.8vw,30px);right:clamp(20px,1.8vw,30px);font-size:12px;font-weight:500;letter-spacing:.06em;text-transform:uppercase;color:var(--mute)}
+.cs-t{margin-top:clamp(40px,4.4vw,72px);font-size:clamp(18px,1.4vw,22px);font-weight:500;letter-spacing:-.02em;line-height:1.2;color:var(--ink)}
+.cs-r:not(.cs-ship) .cs-t{color:#B4B4BA}
+.cs-why{margin:12px 0 28px;font-size:15px;line-height:1.45;color:#9A9AA0}
+.cs-kept{margin-top:auto;padding-top:16px;border-top:1px solid var(--line);font-size:15px;line-height:1.4;color:var(--ink)}
+.cs-kept em{display:block;font-style:normal;font-size:12px;font-weight:500;letter-spacing:.06em;text-transform:uppercase;color:var(--mute);margin-bottom:6px}
+.cs-ship{background:var(--ink);border-color:var(--ink)}
+.cs-ship .cs-n{-webkit-text-stroke:1px #B8B8BC}
+.cs-ship .cs-st,.cs-ship .cs-kept em{color:#5A5A60}
+.cs-ship .cs-t{color:var(--bg);font-size:clamp(16px,1.2vw,19px);line-height:1.35;margin-bottom:28px}
+.cs-ship .cs-kept{color:var(--bg);border-color:#CFCFD3}
+.ov .cs-path .rv{opacity:0;transform:translateY(26px);transition:opacity .9s cubic-bezier(.22,1,.36,1),transform 1.1s cubic-bezier(.22,1,.36,1);transition-delay:calc(var(--k,0) * 90ms)}
+.ov .cs-path .rv.is-in{opacity:1;transform:none}
+@media (max-width:1000px){.cs-facts,.cs-rounds{grid-template-columns:1fr 1fr}.cs-facts>div:nth-child(3){padding-left:0;border-left:0}.cs-facts>div:nth-child(n+3){margin-top:22px;border-top:1px solid var(--line)}.cs-head{grid-template-columns:1fr}}
+@media (max-width:600px){.cs-facts,.cs-rounds{grid-template-columns:1fr}.cs-facts>div+div{padding-left:0;border-left:0;margin-top:22px;border-top:1px solid var(--line)}.cs-r{min-height:0}.cs-t{margin-top:28px}}
+
 /* generic up reveal */
 .up{opacity:0;transform:translateY(36px);filter:blur(10px);transition:opacity 1.1s var(--ease),transform 1.3s var(--ease),filter 1.1s var(--ease)}
 .up.is-in{opacity:1;transform:none;filter:none}
@@ -414,7 +443,12 @@ main{position:relative;z-index:2;background:var(--bg)}
 <script>
 /* ---------------- DATA (verbatim from source) ---------------- */
 const PROJECTS=[
- {id:'obsk',site:'sites/obsk/index.html',siteUrl:'obskura.com',name:'Urban Sunglasses',tags:['Art direction','Drop website','Campaign posts','Brand deck'],hl:'Six frames. 640 pairs. Then gone.',desc:'Most eyewear brands sell endless collections, and nothing in them feels special. This brand makes six frames, a small batch, and never repeats it. The site, the posts and the deck all count down: how many are left, when it ends. Why it works: people want what they might miss. A limited run that people can see running out sells faster than any discount, and every piece of the brand world reminds you of the clock.'},
+ {id:'obsk',site:'sites/obsk/index.html',siteUrl:'obskura.com',name:'Urban Sunglasses',kick:'Self-initiated · Fictional brand',
+  cs:{facts:[['Brief','An eyewear drop that reads like a fashion house, not an online optician.'],['Benchmark','Vetements, Balenciaga'],['Role','Art direction, design, build'],['Client','None. Brand, products and people are fictional.']],
+   rounds:[['3D frame in the hero','It read as a toy, not as a €340 object.','The product stays photographic.'],
+    ['A list of names that took the screen on hover, with the scroll hijacked sideways','Clever, and nobody could use it.','The scroll is never taken away.'],
+    ['A flat 3 × 2 shop grid','Usable, but it was an optician’s shelf, not a house.','Pace and scale do the selling.']],
+   ship:'A pinned manifesto revealed line by line, a sideways rail for the collection, a 12-column editorial spread, a three-frame campaign that holds the screen, an asymmetric index with the batch counting down.'},tags:['Art direction','Drop website','Campaign posts','Brand deck'],hl:'Six frames. 640 pairs. Then gone.',desc:'Most eyewear brands sell endless collections, and nothing in them feels special. This brand makes six frames, a small batch, and never repeats it. The site, the posts and the deck all count down: how many are left, when it ends. Why it works: people want what they might miss. A limited run that people can see running out sells faster than any discount, and every piece of the brand world reminds you of the clock.'},
  {id:'umb',site:'sites/umb/index.html',siteUrl:'umbra-athletics.com',name:'Running Shoes',tags:['Art direction','Launch website','Campaign posts','Product deck'],hl:'Show the engineering, skip the hype.',desc:'Most running-shoe ads look the same: an athlete, sweat, a slogan. Buyers stopped believing them. So this brand does the opposite: it takes the shoe apart in front of you and lets you see why it’s fast: the carbon plate, the foam, the weight. Why it works: when a customer understands the product, you don’t need to convince them. The whole launch, from the site to the posts and the deck, is built on that one move: show, don’t shout.'},
  {id:'arch',site:'sites/arch/index.html',siteUrl:'obragris.com',name:'Architecture Firm',tags:['Art direction','Studio website','Poster series','Studio deck'],hl:'Feel the buildings before you meet the architect.',desc:'Architecture websites are usually a grid of photos. They all look identical and tell you nothing about how a studio works. This one makes you experience the process instead: as you scroll, concrete pours, structures rise, rooms reveal themselves. Why it works: a client picks an architect for how they think, not how many pictures they have. Slow pace, big type, one image at a time. Calm and precise, like the buildings themselves.'},
  {id:'lamp',site:'https://torquestudio.es/lamplight/index.html',siteUrl:'lamplight.games',name:'Betting & iGaming',tags:[],hl:'Fewer slots, each one finished.',desc:'Slot studios all pitch the same way: hundreds of titles, flashing reels, a bonus in every line. Operators have seen it a thousand times and scroll past. This studio does the opposite: a small catalogue, every game finished properly, terms anyone can read. The brand is a night street lit one lamp at a time, and every lit window is a game you can open and play. Why it works: in a market that shouts volume, the studio that shows its care is the one buyers remember. Maths, art and fair terms are the three parts of every game, and the site, the posts and the deck say exactly that, so an operator understands the offer before the first call.'},
@@ -935,7 +969,7 @@ if(gl2){
 /* a live site is put in its window only if it is really there (asked once per site); where the sites are not shipped next to the page, the still of its first screen stays */
 /* a frame changes its page without adding a step to the browser's history: Back has to close a project, not walk back through the sites the frames have shown.
    Whether a frame holds a site is kept in data-on */
-window.frameOn=(f,u)=>{f.dataset.on=u;try{f.contentWindow.location.replace(new URL(u,location.href).href)}catch(e){f.src=u}};
+window.frameOn=(f,u)=>{f.dataset.on=u;try{f.contentWindow.location.replace(new URL(u,document.baseURI).href)}catch(e){f.src=u}};
 window.frameOff=f=>{if(!f||!f.dataset.on)return;delete f.dataset.on;try{f.contentWindow.location.replace('about:blank')}catch(e){f.removeAttribute('src')}};
 const SITEOK={},SITEK={};window.siteKnown=u=>/^https?:/.test(u)?true:SITEK[u];window.siteOk=u=>{if(/^https?:/.test(u))return Promise.resolve(true);if(window.__SOLO)return Promise.resolve(false);if(!(u in SITEOK)){const head=()=>fetch(u,{method:'HEAD',cache:'no-store'}).then(r=>{if(r.status===405||r.status===501)throw 0;return r.ok});
   /* a host that does not answer HEAD: ask for the page and drop it as soon as the answer starts */
@@ -947,9 +981,13 @@ function openProject(i,swap){const p=PROJECTS[i];window.ovOpen=1;dispatchEvent(n
   /* the live site in the work tile stays until the sheet has covered it, then it is unloaded (no black tile flashing under the rising sheet) */
   const killTiles=()=>{if(!ov.classList.contains('open'))return;document.querySelectorAll('.rl .rl-site[data-on]').forEach(f=>{frameOff(f);f.parentNode.classList.remove('on')})};
   clearTimeout(window.__ovKill);if(swap)killTiles();else window.__ovKill=setTimeout(killTiles,1200);const nx=PROJECTS[(i+1)%PROJECTS.length];
-  ovIn.innerHTML=`<div class="ov-top"><div><p class="kicker ov-rv" style="--i:0">Concept</p><h2 class="ov-rv" style="margin-top:18px;--i:1">${p.name}</h2><p class="hl ov-rv" style="--i:2">${p.hl}</p></div>
+  ovIn.innerHTML=`<div class="ov-top"><div><p class="kicker ov-rv" style="--i:0">${p.kick||'Concept'}</p><h2 class="ov-rv" style="margin-top:18px;--i:1">${p.name}</h2><p class="hl ov-rv" style="--i:2">${p.hl}</p></div>
    <div><p class="desc ov-rv" style="--i:3">${p.desc}</p>${p.tags.length?`<div class="tags ov-rv" style="--i:4">${p.tags.map(t=>`<span class="tag">${t}</span>`).join('')}</div>`:''}</div></div>
+   ${p.cs?`<dl class="cs-facts ov-rv" style="--i:5">${p.cs.facts.map(f=>`<div><dt>${f[0]}</dt><dd>${f[1]}</dd></div>`).join('')}</dl>`:''}
    ${p.site?`<div class="ov-hero ov-site ov-rv" style="--i:5"><div class="bw"><div class="bw-bar"><span class="bw-dots"><i></i><i></i><i></i></span><span class="bw-url">${p.siteUrl}</span></div><div class="bw-view"><img class="bw-poster" src="img/t/${p.id}-poster.webp" alt="" decoding="async"><iframe class="bw-frame" title="${p.name} live site" data-src="${p.site}"></iframe></div></div><button class="bw-live bw-big" type="button" data-site="${p.site}" data-url="${p.siteUrl}"><span>Explore the site</span><i>↗</i></button></div>`:`<div class="ov-hero ov-rv" style="--i:5"><img src="img/${p.id}-cover.webp" alt="" decoding="async"></div>`}
+   ${p.cs?`<section class="cs-path"><div class="cs-head rv"><p class="kicker">How it got there</p><h3>Three directions dropped before this one.</h3></div>
+    <ol class="cs-rounds">${p.cs.rounds.map((r,k)=>`<li class="cs-r rv" style="--k:${k}"><span class="cs-n">0${k+1}</span><span class="cs-st">Dropped</span><p class="cs-t">${r[0]}</p><p class="cs-why">${r[1]}</p><p class="cs-kept"><em>Kept</em>${r[2]}</p></li>`).join('')}
+    <li class="cs-r cs-ship rv" style="--k:3"><span class="cs-n">04</span><span class="cs-st">Shipped</span><p class="cs-t">${p.cs.ship}</p><p class="cs-kept"><em>Live</em>${p.siteUrl}</p></li></ol></section>`:''}
    <div class="ov-row">${[1,2,3].map(k=>`<img class="rv" src="img/${p.id}-p${k}.webp" alt="" width="1080" height="1350" decoding="async" loading="lazy">`).join('')}</div>
    <div class="ov-wide">${[1,2,3,4].map(k=>`<img class="rv" src="img/${p.id}-s${k}.webp" alt="" width="1600" height="900" decoding="async" loading="lazy">`).join('')}</div>
    <div class="ov-next" data-n="${(i+1)%PROJECTS.length}"><div><p class="kicker" style="margin-bottom:14px">Open project</p><div class="h">${nx.name}</div></div><span class="go">→</span></div>`;
@@ -961,7 +999,7 @@ function openProject(i,swap){const p=PROJECTS[i];window.ovOpen=1;dispatchEvent(n
    /* the site loads once the sheet has settled, so its loading does not stutter the motion */
    clearTimeout(ovT);if(window.siteKnown(fr.dataset.src)!==true)os.classList.add('nosite');siteOk(fr.dataset.src).then(ok=>os.classList.toggle('nosite',!ok));ovT=setTimeout(()=>{siteOk(fr.dataset.src).then(ok=>{if(ok&&fr.isConnected&&!fr.dataset.on&&window.ovOpen)frameOn(fr,fr.dataset.src)})},swap?800:1500);/* after the slide (1 s), the title roll (till ~1.15 s) and the tile unload (1.2 s), so none of them stutters */os.addEventListener('click',()=>openSiteFull(fr.dataset.src,os.querySelector('.bw-url').textContent));const lb=ovIn.querySelector('.ov-site .bw-live');lb&&lb.addEventListener('click',e=>{e.stopPropagation();openSiteFull(lb.dataset.site,lb.dataset.url)})}}
   ovIO&&ovIO.disconnect();ovIO=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('is-in');ovIO.unobserve(e.target)}}),{root:ovSheet,threshold:.12});
-  ovIn.querySelectorAll('img.rv').forEach(im=>ovIO.observe(im));
+  ovIn.querySelectorAll('img.rv,.cs-path .rv').forEach(im=>ovIO.observe(im));
   ovIn.querySelector('.ov-next').addEventListener('click',()=>nextProject(+ovIn.querySelector('.ov-next').dataset.n));
   window.__route&&window.__route.opened(i,swap);
 }
