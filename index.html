@@ -1039,6 +1039,8 @@ if(gl2){
 
 
 /* ---------------- PROJECT OVERLAY ---------------- */
+window.CSI=n=>(window.__CSIMG&&window.__CSIMG[n])||('img/'+n+'.webp');
+
 /* a live site is put in its window only if it is really there (asked once per site); where the sites are not shipped next to the page, the still of its first screen stays */
 /* a frame changes its page without adding a step to the browser's history: Back has to close a project, not walk back through the sites the frames have shown.
    Whether a frame holds a site is kept in data-on */
@@ -1057,7 +1059,7 @@ function openProject(i,swap){const p=PROJECTS[i];window.ovOpen=1;dispatchEvent(n
   ovIn.innerHTML=`<div class="ov-top"><div><p class="kicker ov-rv" style="--i:0">${p.kick||'Concept'}</p><h2 class="ov-rv" style="margin-top:18px;--i:1">${p.name}</h2><p class="hl ov-rv" style="--i:2">${p.hl}</p></div>
    <div><p class="desc ov-rv" style="--i:3">${p.desc}</p>${p.tags.length?`<div class="tags ov-rv" style="--i:4">${p.tags.map(t=>`<span class="tag">${t}</span>`).join('')}</div>`:''}</div></div>
    ${p.cs?`<dl class="cs-facts ov-rv" style="--i:5">${p.cs.facts.map(f=>`<div><dt>${f[0]}</dt><dd>${f[1]}</dd></div>`).join('')}</dl>`:''}
-   ${p.cs&&p.cs.pair?`<div class="cs-pair ov-rv" style="--i:6">${[p.cs.pair.a,p.cs.pair.b].map((x,k)=>`<figure class="${k?'is-after':'is-before'}"><figcaption><b>${x[1]}</b><span>${x[2]}</span></figcaption><img src="img/${x[0]}.webp" alt="" width="1440" height="900" decoding="async"></figure>`).join('')}</div>`:''}
+   ${p.cs&&p.cs.pair?`<div class="cs-pair ov-rv" style="--i:6">${[p.cs.pair.a,p.cs.pair.b].map((x,k)=>`<figure class="${k?'is-after':'is-before'}"><figcaption><b>${x[1]}</b><span>${x[2]}</span></figcaption><img src="${CSI(x[0])}" alt="" width="1440" height="900" decoding="async"></figure>`).join('')}</div>`:''}
    ${p.cs&&p.cs.problem?`<div class="cs-prob ov-rv" style="--i:6"><div><p class="kicker">The problem</p><h3>${p.cs.problem.h}</h3></div><div>${p.cs.problem.p.map(t=>`<p>${t}</p>`).join('')}</div></div>`:''}
    ${p.cs&&p.cs.live?`<p class="kicker cs-livek ov-rv" style="--i:5">${p.cs.live}</p>`:''}
    ${p.site?`<div class="ov-hero ov-site ov-rv" style="--i:5"><div class="bw"><div class="bw-bar"><span class="bw-dots"><i></i><i></i><i></i></span><span class="bw-url">${p.siteUrl}</span></div><div class="bw-view"><img class="bw-poster" src="img/t/${p.id}-poster.webp" alt="" decoding="async"><iframe class="bw-frame" title="${p.name} live site" data-src="${p.site}"></iframe></div></div><button class="bw-live bw-big" type="button" data-site="${p.site}" data-url="${p.siteUrl}"><span>Explore the site</span><i>↗</i></button></div>`:`<div class="ov-hero ov-rv" style="--i:5"><img src="img/${p.id}-cover.webp" alt="" decoding="async"></div>`}
@@ -1068,7 +1070,7 @@ function openProject(i,swap){const p=PROJECTS[i];window.ovOpen=1;dispatchEvent(n
     <div class="cs-cols">${[o.a,o.b].map((c,ci)=>`<div class="cs-col rv" style="--k:${ci}"><div class="cs-ch"><span>${c.h}</span><em>${c.m}</em></div><ol>${c.rows.map((r,k)=>`<li class="${r[2]?'cs-hit':''}"><span class="cs-i">${String(k+1).padStart(2,'0')}</span><b>${r[0]}</b><em>${r[1]}</em></li>`).join('')}</ol></div>`).join('')}<svg class="cs-link" aria-hidden="true"><path/></svg></div>
     <div class="cs-stats">${o.stats.map((t,k)=>`<div class="rv" style="--k:${k+2}"><dt>${t[0]}</dt><dd><s>${t[1]}</s><i>→</i><span>${t[2]}</span></dd></div>`).join('')}</div></section>`)(p.cs.order):''}
    ${p.cs&&p.cs.steps?`<section class="cs-path cs-steps"><div class="cs-head rv"><p class="kicker">Section by section</p><h3>What each part of the page does, and why it sells.</h3></div>
-    ${p.cs.steps.map((t,k)=>`<article class="cs-step rv${t.before?' has-before':''}"><div class="cs-shot">${t.before?`<figure class="is-before"><figcaption><b>Before</b><span>${t.bl.replace(/^Before: /,'')}</span></figcaption><img src="img/${t.before}.webp" alt="" width="1440" height="900" loading="lazy" decoding="async"></figure>`:''}<figure class="is-after${t.img.length>1?' two':''}">${t.before?`<figcaption><b>After</b><span>${t.al.replace(/^After: /,'')}</span></figcaption>`:''}<div>${t.img.map(m=>`<img src="img/${m}.webp" alt="" width="1440" height="900" loading="lazy" decoding="async">`).join('')}</div></figure></div>
+    ${p.cs.steps.map((t,k)=>`<article class="cs-step rv${t.before?' has-before':''}"><div class="cs-shot">${t.before?`<figure class="is-before"><figcaption><b>Before</b><span>${t.bl.replace(/^Before: /,'')}</span></figcaption><img src="${CSI(t.before)}" alt="" width="1440" height="900" loading="lazy" decoding="async"></figure>`:''}<figure class="is-after${t.img.length>1?' two':''}">${t.before?`<figcaption><b>After</b><span>${t.al.replace(/^After: /,'')}</span></figcaption>`:''}<div>${t.img.map(m=>`<img src="${CSI(m)}" alt="" width="1440" height="900" loading="lazy" decoding="async">`).join('')}</div></figure></div>
      <div class="cs-txt"><span class="cs-sn">${String(k+1).padStart(2,'0')}</span><h4>${t.t}</h4><p>${t.d}</p><p class="cs-why2"><em>Why it sells</em>${t.w}</p></div></article>`).join('')}</section>
     <div class="cs-head cs-lab rv"><p class="kicker">Posts</p></div>`:''}
    <div class="ov-row">${[1,2,3].map(k=>`<img class="rv" src="img/${p.id}-p${k}.webp" alt="" width="1080" height="1350" decoding="async" loading="lazy">`).join('')}</div>
