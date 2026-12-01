@@ -312,6 +312,31 @@ main{position:relative;z-index:2;background:var(--bg)}
 @media (max-width:1000px){.cs-facts,.cs-rounds{grid-template-columns:1fr 1fr}.cs-facts>div:nth-child(3){padding-left:0;border-left:0}.cs-facts>div:nth-child(n+3){margin-top:22px;border-top:1px solid var(--line)}.cs-head{grid-template-columns:1fr}}
 @media (max-width:600px){.cs-facts,.cs-rounds{grid-template-columns:1fr}.cs-facts>div+div{padding-left:0;border-left:0;margin-top:22px;border-top:1px solid var(--line)}.cs-r{min-height:0}.cs-t{margin-top:28px}}
 
+.cs-cols{position:relative;display:grid;grid-template-columns:1fr 1fr;gap:clamp(60px,9vw,160px)}
+.cs-col{position:relative;z-index:1}
+.cs-ch{display:flex;justify-content:space-between;align-items:baseline;gap:16px;padding-bottom:16px;border-bottom:1px solid #3A3A40;margin-bottom:6px}
+.cs-ch span{font-size:clamp(20px,1.6vw,26px);font-weight:600;letter-spacing:-.03em}
+.cs-ch em,.cs-col li em{font-style:normal;font-size:13px;color:var(--mute)}
+.cs-col ol{list-style:none}
+.cs-col li{display:grid;grid-template-columns:34px 1fr auto;align-items:baseline;gap:12px;padding:15px 14px 15px 0;border-bottom:1px solid var(--line);transition:background .6s var(--ease)}
+.cs-col li .cs-i{font-size:12px;color:#4A4A50;font-variant-numeric:tabular-nums}
+.cs-col li b{font-weight:500;font-size:clamp(15px,1.15vw,18px);letter-spacing:-.01em;color:#B4B4BA}
+.cs-col li em{text-align:right}
+.cs-col li.cs-hit{background:#ff8a3c;padding-left:14px;grid-template-columns:20px 1fr auto;border-bottom-color:#ff8a3c}
+.cs-col li.cs-hit b,.cs-col li.cs-hit .cs-i,.cs-col li.cs-hit em{color:#0a0a0a}
+.cs-link{position:absolute;left:0;top:0;pointer-events:none;overflow:visible;z-index:0}
+.cs-link path{fill:none;stroke:#ff8a3c;stroke-width:1.5;stroke-dasharray:var(--L,2000);stroke-dashoffset:var(--L,2000);transition:stroke-dashoffset 1.6s cubic-bezier(.65,0,.35,1)}
+.cs-cols.drawn .cs-link path{stroke-dashoffset:0}
+.cs-stats{display:grid;grid-template-columns:repeat(3,1fr);margin-top:clamp(40px,5vw,72px);border-top:1px solid var(--line)}
+.cs-stats>div{padding:22px clamp(14px,1.6vw,26px) 0 0}
+.cs-stats>div+div{padding-left:clamp(14px,1.6vw,26px);border-left:1px solid var(--line)}
+.cs-stats dt{font-size:12px;font-weight:500;letter-spacing:.06em;text-transform:uppercase;color:var(--mute);margin-bottom:14px}
+.cs-stats dd{display:flex;align-items:baseline;gap:14px;font-size:clamp(34px,3.6vw,60px);font-weight:600;letter-spacing:-.05em;line-height:1}
+.cs-stats s{color:#4A4A50;text-decoration-thickness:2px}
+.cs-stats i{font-style:normal;font-size:.5em;color:var(--mute)}
+@media (max-width:1000px){.cs-cols{grid-template-columns:1fr;gap:40px}.cs-link{display:none}}
+@media (max-width:600px){.cs-ch{flex-direction:column;gap:6px;padding-right:56px}.cs-stats{grid-template-columns:1fr}.cs-stats>div+div{padding-left:0;border-left:0;margin-top:22px;border-top:1px solid var(--line)}.cs-col li{grid-template-columns:28px 1fr}.cs-col li em{grid-column:2;text-align:left}}
+
 /* generic up reveal */
 .up{opacity:0;transform:translateY(36px);filter:blur(10px);transition:opacity 1.1s var(--ease),transform 1.3s var(--ease),filter 1.1s var(--ease)}
 .up.is-in{opacity:1;transform:none;filter:none}
@@ -452,7 +477,12 @@ const PROJECTS=[
  {id:'umb',site:'sites/umb/index.html',siteUrl:'umbra-athletics.com',name:'Running Shoes',tags:['Art direction','Launch website','Campaign posts','Product deck'],hl:'Show the engineering, skip the hype.',desc:'Most running-shoe ads look the same: an athlete, sweat, a slogan. Buyers stopped believing them. So this brand does the opposite: it takes the shoe apart in front of you and lets you see why it’s fast: the carbon plate, the foam, the weight. Why it works: when a customer understands the product, you don’t need to convince them. The whole launch, from the site to the posts and the deck, is built on that one move: show, don’t shout.'},
  {id:'arch',site:'sites/arch/index.html',siteUrl:'obragris.com',name:'Architecture Firm',tags:['Art direction','Studio website','Poster series','Studio deck'],hl:'Feel the buildings before you meet the architect.',desc:'Architecture websites are usually a grid of photos. They all look identical and tell you nothing about how a studio works. This one makes you experience the process instead: as you scroll, concrete pours, structures rise, rooms reveal themselves. Why it works: a client picks an architect for how they think, not how many pictures they have. Slow pace, big type, one image at a time. Calm and precise, like the buildings themselves.'},
  {id:'lamp',site:'https://torquestudio.es/lamplight/index.html',siteUrl:'lamplight.games',name:'Betting & iGaming',tags:[],hl:'Fewer slots, each one finished.',desc:'Slot studios all pitch the same way: hundreds of titles, flashing reels, a bonus in every line. Operators have seen it a thousand times and scroll past. This studio does the opposite: a small catalogue, every game finished properly, terms anyone can read. The brand is a night street lit one lamp at a time, and every lit window is a game you can open and play. Why it works: in a market that shouts volume, the studio that shows its care is the one buyers remember. Maths, art and fair terms are the three parts of every game, and the site, the posts and the deck say exactly that, so an operator understands the offer before the first call.'},
- {id:'dal',site:'sites/dal/index.html',siteUrl:'Dalfilo®',name:'Dalfilo',tags:['Unsolicited concept','Website','Posts'],hl:'Una storia italiana',desc:'Dalfilo sells Italian bed linen made by small textile workshops. This is my concept for the brand: a website that tells the story of the craft frame by frame, and a set of posts. It was not commissioned or paid for: it is my own proposal to the brand. The people and names in it are fictional.'},
+ {id:'dal',site:'sites/dal/index.html',siteUrl:'Dalfilo®',name:'Dalfilo',kick:'Unsolicited concept · Real brand',
+  cs:{facts:[['Brief','Rebuild dalfilo.com as a site that sells the craft, not the discount.'],['Client','Not commissioned. My own proposal to the brand.'],['Role','Art direction, design, build'],['Content','The brand’s own Italian copy. People and names are fictional.']],
+   order:{title:'Same brand, same words. The story moves from the footer to the first scroll.',
+    a:{h:'dalfilo.com',m:'Homepage, measured 1 Dec 2026',rows:[['Menu','≈700 links on the page'],['Tutta la casa Dalfilo in saldo','Sale grids, 58 discount badges'],['Set esclusivi','Product sets'],['I nostri negozi','Stores'],['Una storia italiana','Last section before the footer',1]]},
+    b:{h:'The concept',m:'Same brand, same copy',rows:[['Il comfort del Made in Italy','First screen'],['Una storia italiana','Told as a film, frame by frame',1],['I nostri tessuti','Fabrics explained by thread count'],['La produzione artigianale','The workshop, step by step'],['I più amati','Bestsellers'],['Più di 150mila clienti innamorati','Proof'],['I nostri negozi','Stores']]},
+    stats:[['Links on the homepage','≈700','55'],['Discount badges','58','0'],['Where the story sits','Last','Second']]}},tags:['Unsolicited concept','Website','Posts'],hl:'Una storia italiana',desc:'Dalfilo sells Italian bed linen made by small textile workshops. This is my concept for the brand: a website that tells the story of the craft frame by frame, and a set of posts. It was not commissioned or paid for: it is my own proposal to the brand. The people and names in it are fictional.'},
  {id:'chase',site:'sites/chase/index.html',siteUrl:'causaprima.com',name:'Causa Prima',tags:['Unsolicited concept','Website','Posts'],hl:'The agent-to-agent network for finance teams.',desc:'Causa Prima builds AI agents that settle invoices, discounts and payment terms between companies. This is my concept for the brand: a website and a set of posts built around one idea, ending the chase for payment. It was not commissioned or paid for: it is my own proposal to the brand. The people and names in it are fictional.'},
  {id:'spik',site:'sites/spik/index.html',siteUrl:'spiko.io',name:'Spiko',tags:['Unsolicited concept','Website','Posts'],hl:'Money that works for you',desc:'Spiko gives businesses and individuals a daily yield on their cash. This is my concept for the brand: a website and a set of posts that make treasury feel tangible through minted coins. It was not commissioned or paid for: it is my own proposal to the brand. The people and names in it are fictional.'},
  {id:'opply',site:'sites/opply/index.html',siteUrl:'Opply',name:'Opply',tags:['Unsolicited concept','Website','Posts'],hl:'The agentic operating system for CPG',desc:'Opply runs the operations of growing consumer brands with AI agents. This is my concept for the brand: a website and a set of posts about the work behind a brand. It was not commissioned or paid for: it is my own proposal to the brand. The people and names in it are fictional.'},
@@ -985,9 +1015,12 @@ function openProject(i,swap){const p=PROJECTS[i];window.ovOpen=1;dispatchEvent(n
    <div><p class="desc ov-rv" style="--i:3">${p.desc}</p>${p.tags.length?`<div class="tags ov-rv" style="--i:4">${p.tags.map(t=>`<span class="tag">${t}</span>`).join('')}</div>`:''}</div></div>
    ${p.cs?`<dl class="cs-facts ov-rv" style="--i:5">${p.cs.facts.map(f=>`<div><dt>${f[0]}</dt><dd>${f[1]}</dd></div>`).join('')}</dl>`:''}
    ${p.site?`<div class="ov-hero ov-site ov-rv" style="--i:5"><div class="bw"><div class="bw-bar"><span class="bw-dots"><i></i><i></i><i></i></span><span class="bw-url">${p.siteUrl}</span></div><div class="bw-view"><img class="bw-poster" src="img/t/${p.id}-poster.webp" alt="" decoding="async"><iframe class="bw-frame" title="${p.name} live site" data-src="${p.site}"></iframe></div></div><button class="bw-live bw-big" type="button" data-site="${p.site}" data-url="${p.siteUrl}"><span>Explore the site</span><i>↗</i></button></div>`:`<div class="ov-hero ov-rv" style="--i:5"><img src="img/${p.id}-cover.webp" alt="" decoding="async"></div>`}
-   ${p.cs?`<section class="cs-path"><div class="cs-head rv"><p class="kicker">How it got there</p><h3>Three directions dropped before this one.</h3></div>
+   ${p.cs&&p.cs.rounds?`<section class="cs-path"><div class="cs-head rv"><p class="kicker">How it got there</p><h3>Three directions dropped before this one.</h3></div>
     <ol class="cs-rounds">${p.cs.rounds.map((r,k)=>`<li class="cs-r rv" style="--k:${k}"><span class="cs-n">0${k+1}</span><span class="cs-st">Dropped</span><p class="cs-t">${r[0]}</p><p class="cs-why">${r[1]}</p><p class="cs-kept"><em>Kept</em>${r[2]}</p></li>`).join('')}
     <li class="cs-r cs-ship rv" style="--k:3"><span class="cs-n">04</span><span class="cs-st">Shipped</span><p class="cs-t">${p.cs.ship}</p><p class="cs-kept"><em>Live</em>${p.siteUrl}</p></li></ol></section>`:''}
+   ${p.cs&&p.cs.order?(o=>`<section class="cs-path cs-order"><div class="cs-head rv"><p class="kicker">Before → after</p><h3>${o.title}</h3></div>
+    <div class="cs-cols">${[o.a,o.b].map((c,ci)=>`<div class="cs-col rv" style="--k:${ci}"><div class="cs-ch"><span>${c.h}</span><em>${c.m}</em></div><ol>${c.rows.map((r,k)=>`<li class="${r[2]?'cs-hit':''}"><span class="cs-i">${String(k+1).padStart(2,'0')}</span><b>${r[0]}</b><em>${r[1]}</em></li>`).join('')}</ol></div>`).join('')}<svg class="cs-link" aria-hidden="true"><path/></svg></div>
+    <div class="cs-stats">${o.stats.map((t,k)=>`<div class="rv" style="--k:${k+2}"><dt>${t[0]}</dt><dd><s>${t[1]}</s><i>→</i><span>${t[2]}</span></dd></div>`).join('')}</div></section>`)(p.cs.order):''}
    <div class="ov-row">${[1,2,3].map(k=>`<img class="rv" src="img/${p.id}-p${k}.webp" alt="" width="1080" height="1350" decoding="async" loading="lazy">`).join('')}</div>
    <div class="ov-wide">${[1,2,3,4].map(k=>`<img class="rv" src="img/${p.id}-s${k}.webp" alt="" width="1600" height="900" decoding="async" loading="lazy">`).join('')}</div>
    <div class="ov-next" data-n="${(i+1)%PROJECTS.length}"><div><p class="kicker" style="margin-bottom:14px">Open project</p><div class="h">${nx.name}</div></div><span class="go">→</span></div>`;
@@ -1000,6 +1033,13 @@ function openProject(i,swap){const p=PROJECTS[i];window.ovOpen=1;dispatchEvent(n
    clearTimeout(ovT);if(window.siteKnown(fr.dataset.src)!==true)os.classList.add('nosite');siteOk(fr.dataset.src).then(ok=>os.classList.toggle('nosite',!ok));ovT=setTimeout(()=>{siteOk(fr.dataset.src).then(ok=>{if(ok&&fr.isConnected&&!fr.dataset.on&&window.ovOpen)frameOn(fr,fr.dataset.src)})},swap?800:1500);/* after the slide (1 s), the title roll (till ~1.15 s) and the tile unload (1.2 s), so none of them stutters */os.addEventListener('click',()=>openSiteFull(fr.dataset.src,os.querySelector('.bw-url').textContent));const lb=ovIn.querySelector('.ov-site .bw-live');lb&&lb.addEventListener('click',e=>{e.stopPropagation();openSiteFull(lb.dataset.site,lb.dataset.url)})}}
   ovIO&&ovIO.disconnect();ovIO=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('is-in');ovIO.unobserve(e.target)}}),{root:ovSheet,threshold:.12});
   ovIn.querySelectorAll('img.rv,.cs-path .rv').forEach(im=>ovIO.observe(im));
+  {const cc=ovIn.querySelector('.cs-cols');if(cc){const sv=cc.querySelector('.cs-link'),pa=sv.querySelector('path');
+   const draw=()=>{const R=cc.getBoundingClientRect(),h=cc.querySelectorAll('.cs-hit');if(h.length<2)return;const A=h[0].getBoundingClientRect(),B=h[1].getBoundingClientRect();
+    const x1=A.right-R.left,y1=A.top+A.height/2-R.top,x2=B.left-R.left,y2=B.top+B.height/2-R.top,dx=(x2-x1)*.55;
+    sv.setAttribute('viewBox',`0 0 ${R.width} ${R.height}`);sv.setAttribute('width',R.width);sv.setAttribute('height',R.height);
+    pa.setAttribute('d',`M${x1} ${y1} C${x1+dx} ${y1} ${x2-dx} ${y2} ${x2} ${y2}`);const L=pa.getTotalLength();pa.style.setProperty('--L',L)};
+   draw();new ResizeObserver(draw).observe(cc);cc.querySelectorAll('.cs-col').forEach(c=>c.addEventListener('transitionend',draw));
+   new IntersectionObserver((es,o)=>es.forEach(e=>{if(e.isIntersecting){setTimeout(()=>{draw();cc.classList.add('drawn')},1400);o.disconnect()}}),{root:ovSheet,threshold:.35}).observe(cc)}}
   ovIn.querySelector('.ov-next').addEventListener('click',()=>nextProject(+ovIn.querySelector('.ov-next').dataset.n));
   window.__route&&window.__route.opened(i,swap);
 }
