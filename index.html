@@ -1748,7 +1748,7 @@ raf=requestAnimationFrame(loop);
  sec.classList.add('alt');window.sphereOff=true;
   /* real brands (the ones with a case study) and fictional ones are two reels; the switch above the heading picks which one runs.
      Each reel counts its own projects, its arrows stop at its own ends, and it comes back to the project it was left on; the leaving reel fades and drifts out while the other one comes in */
-  const GR=[{l:'Real brands',ix:PJ.map((q,i)=>i).filter(i=>PJ[i].c2)},{l:'Fictional brands',ix:PJ.map((q,i)=>i).filter(i=>!PJ[i].c2)}].filter(g=>g.ix.length);
+  const GR=[{l:'Real brands',ix:PJ.map((q,i)=>i).filter(i=>PJ[i].c2)},{l:'Concepts',ix:PJ.map((q,i)=>i).filter(i=>!PJ[i].c2)}].filter(g=>g.ix.length);
   GR.forEach(g=>{g.lo=g.ix[0];g.hi=g.ix[g.ix.length-1]});
   const GOK=GR.length>1&&GR.every(g=>g.hi-g.lo+1===g.ix.length);
   let gi=-1,lo=0,hi=N-1,old=null,gin=1;const inG=i=>i>=lo&&i<=hi;
