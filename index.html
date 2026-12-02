@@ -501,7 +501,7 @@ document.querySelectorAll('[data-scroll]').forEach(a=>a.addEventListener('click'
 /* ---------------- nav letters ---------------- */
 document.querySelectorAll('.nav-links .ln').forEach(el=>{
   const t=el.textContent;el.textContent='';
-  [...t].forEach((c,i)=>{const s=document.createElement('span');s.textContent=c===' '?' ':c;s.style.transitionDelay=(i*0.022)+'s';el.appendChild(s)});
+  [...t].forEach((c,i)=>{if(c===' '&&el.lastChild){el.lastChild.textContent+='\u00a0';return}const s=document.createElement('span');s.textContent=c;s.style.transitionDelay=(i*0.022)+'s';el.appendChild(s)});
 });
 
 /* ---------------- hero name letters ---------------- */
