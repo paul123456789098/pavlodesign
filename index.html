@@ -482,7 +482,7 @@ const PROJECTS=[
 ];
 const ROLES=[
  {t:'Lead Brand & Marketing Designer',co:'Storyly · Contract',meta:'Feb 2026 – Present · London, United Kingdom · Remote',y:[2026,2026],lg:'storyly',p:'Brand and design lead for a product company that ships fast. I turn what the company stands for into one visual language and carry it everywhere: product, website, marketing. AI handles the volume, I handle the taste.'},
- {t:'Lead Graphic Designer · AI Production Lead',co:'Parimatch · Contract',meta:'Jul 2025 – Mar 2026 · Barcelona, Spain · Remote',y:[2025,2026],lg:'parimatch',p:'Set up AI design production for a global betting brand working in more than ten countries. I led a remote team, wrote the playbook they worked by and taught them to use generative AI without losing control of the result. My own hands made the AI video and photo for campaigns, finished in Photoshop and After Effects, in a category where every image also has to pass a regulator.'},
+ {t:'Lead Graphic Designer\u00a0· AI Production Lead',co:'Parimatch · Contract',meta:'Jul 2025 – Mar 2026 · Barcelona, Spain · Remote',y:[2025,2026],lg:'parimatch',p:'Set up AI design production for a global betting brand working in more than ten countries. I led a remote team, wrote the playbook they worked by and taught them to use generative AI without losing control of the result. My own hands made the AI video and photo for campaigns, finished in Photoshop and After Effects, in a category where every image also has to pass a regulator.'},
  {t:'Lead Brand Designer',co:'apiphani · Contract',meta:'Feb 2024 – Mar 2026 · Boston, USA · Remote',y:[2024,2026],lg:'apiphani',p:'Brand lead for a B2B technology company, two years and a full rebrand. I rebuilt the identity and its rules so the product, the website, the ads and the sales decks finally told one story, and brought AI into the marketing workflow so ideas, mockups and campaign assets took days instead of weeks. The same brand went into pitch decks for investors and into printed materials for stores.'},
  {t:'Motion Design Lead',co:'Eventige Media Group · Full-time',meta:'Sep 2022 – Nov 2023 · New York, USA · Remote',y:[2022,2023],lg:'eventige',p:'Led motion design at an agency making ads for consumer goods, fashion, food and pharma brands. Video, static and animated banners for Google, Meta, TikTok and Bing, plus creative audits for clients who wanted to know why their visuals were not working. This is where AI first entered my production line: more ideas per campaign in the same amount of time.'},
  {t:'Lead Graphic Designer',co:'Sigma Digital · Full-time',meta:'Aug 2020 – Jul 2022 · Kyiv, Ukraine · Hybrid',y:[2020,2022],lg:'sigma',p:'Lead designer for digital campaigns and the person who set up how a growing design team worked. I turned research and strategy briefs into campaign visuals, led and mentored the team, and sat next to the media buyers so the creative fit the way the campaigns actually ran.'}
@@ -647,13 +647,13 @@ setTimeout(()=>{const cv=document.getElementById('ringCv');if(!cv||typeof RINGF=
 const GL='ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz';
 function prepScramble(el){const t=el.textContent;el.dataset.t=t;el.textContent='';
   t.split(' ').forEach((w,wi,arr)=>{const wd=document.createElement('span');wd.className='wd';
-    [...w].forEach(c=>{const s=document.createElement('span');s.className='c';s.textContent=c;s.dataset.c=c;s.style.opacity=0;wd.appendChild(s)});
-    el.appendChild(wd);if(wi<arr.length-1)el.appendChild(document.createTextNode(' \u200b'))});}
+    [...w].forEach((c,ci,cc)=>{const s=document.createElement('span');s.className='c';const v=(ci===cc.length-1&&wi<arr.length-1)?c+' ':c;s.textContent=v;s.dataset.c=v;s.style.opacity=0;wd.appendChild(s)});
+    el.appendChild(wd);if(wi<arr.length-1)el.appendChild(document.createTextNode('\u200b'))});}
 function runScramble(el){const cs=[...el.querySelectorAll('.c')];const start=performance.now();const per=34,cycles=7;
   function step(now){const k=(now-start)/per;let done=true;
     cs.forEach((s,i)=>{const local=k-i*0.9;if(local<0){done=false;return}
       if(s.dataset.c===' '){s.textContent=' ';s.style.opacity=1;return}
-      if(local<cycles){done=false;s.style.opacity=Math.min(1,.3+local/cycles);s.textContent=GL[(Math.random()*GL.length)|0]}
+      if(local<cycles){done=false;s.style.opacity=Math.min(1,.3+local/cycles);s.textContent=GL[(Math.random()*GL.length)|0]+(s.dataset.c.length>1?' ':'')}
       else{s.textContent=s.dataset.c;s.style.opacity=1}});
     if(!done)requestAnimationFrame(step)}
   requestAnimationFrame(step)}
@@ -662,7 +662,7 @@ document.querySelectorAll('.scr').forEach(prepScramble);
 /* ---------------- word reveal ---------------- */
 const about=document.getElementById('about');
 (()=>{const ws=about.textContent.trim().split(/\s+/);about.textContent='';
- ws.forEach((w,i)=>{const s=document.createElement('span');s.className='w';s.textContent=w;about.appendChild(s);if(i<ws.length-1)about.appendChild(document.createTextNode(' \u200b'))})})();
+ ws.forEach((w,i)=>{const s=document.createElement('span');s.className='w';s.textContent=i<ws.length-1?w+' ':w;about.appendChild(s);if(i<ws.length-1)about.appendChild(document.createTextNode(' '))})})();
 const words=[...about.querySelectorAll('.w')];
 
 /* ---------------- intersection reveals ---------------- */
@@ -1540,7 +1540,7 @@ const txt=word?word.textContent:'';if(word)word.textContent='';
 const L=[...txt].map(c=>{const s=document.createElement('span');s.className='l';s.textContent=c;s.setAttribute('aria-hidden','true');word.appendChild(s);return {el:s,w:300,tw:300,cx:0}});
 const ctaTxt=cta.textContent;cta.setAttribute('aria-label',ctaTxt);cta.textContent='';const CH=[];
 ctaTxt.split(' ').forEach((w,wi,arr)=>{const wd=document.createElement('span');wd.className='wd';wd.setAttribute('aria-hidden','true');
- [...w].forEach(c=>{const s=document.createElement('span');s.className='ch';s.textContent=c;wd.appendChild(s);CH.push(s)});cta.appendChild(wd);if(wi<arr.length-1)cta.appendChild(document.createTextNode(' \u200b'))});
+ [...w].forEach((c,ci,cc)=>{const s=document.createElement('span');s.className='ch';s.textContent=(ci===cc.length-1&&wi<arr.length-1)?c+' ':c;wd.appendChild(s);CH.push(s)});cta.appendChild(wd);if(wi<arr.length-1)cta.appendChild(document.createTextNode('\u200b'))});
 
 /* fit the wordmark so it fills the width even at full weight */
 const fit=()=>{if(!word)return;const avail=inn.clientWidth-parseFloat(getComputedStyle(inn).paddingLeft)*2;word.style.fontSize='100px';
@@ -1748,8 +1748,8 @@ raf=requestAnimationFrame(loop);
  const open=i=>typeof openProject==='function'&&openProject(i);
  /* letters arrive one after another, rising out of a blur: the same move as the headline on the first screen (no masks, nothing is clipped) */
  const roll=(el,txt)=>{el.textContent='';el.setAttribute('aria-label',txt);let k=0;txt.split(' ').forEach((w,wi,a)=>{const W_=h('span');W_.style.cssText='display:inline-block;white-space:nowrap';
-  [...w].forEach(c=>{const s=h('span','ch',c);s.setAttribute('aria-hidden','true');W_.appendChild(s);if(!RM)s.animate([{opacity:0,transform:'translateY(.4em)',filter:'blur(8px)'},{opacity:1,transform:'none',filter:'blur(0px)'}],{duration:900,delay:(k++)*18,easing:'cubic-bezier(.16,1,.3,1)',fill:'backwards'})});
-  el.appendChild(W_);if(wi<a.length-1)el.appendChild(document.createTextNode(' \u200b'))})};
+  [...w].forEach((c,ci,cc)=>{const s=h('span','ch',(ci===cc.length-1&&wi<a.length-1)?c+' ':c);s.setAttribute('aria-hidden','true');W_.appendChild(s);if(!RM)s.animate([{opacity:0,transform:'translateY(.4em)',filter:'blur(8px)'},{opacity:1,transform:'none',filter:'blur(0px)'}],{duration:900,delay:(k++)*18,easing:'cubic-bezier(.16,1,.3,1)',fill:'backwards'})});
+  el.appendChild(W_);if(wi<a.length-1)el.appendChild(document.createTextNode('\u200b'))})};
  const fade=(el,fn)=>{el.style.opacity=0;setTimeout(()=>{fn();el.style.opacity=1},RM?0:230)};
  sec.classList.add('alt');window.sphereOff=true;
   /* real brands (the ones with a case study) and fictional ones are two reels; the switch above the heading picks which one runs.
@@ -1932,7 +1932,7 @@ raf=requestAnimationFrame(loop);
  function lines(){rows.forEach(o=>{const hd=o.hd;hd.style.fontWeight=700;hd.textContent='';const ws=o.r.t.split(' ').map(w=>{const s=h('span',null,w+' ');s.style.cssText='display:inline;white-space:normal';hd.appendChild(s);return s});
    const ls=[];let top=null;ws.forEach(s=>{const t=s.offsetTop;if(top===null||Math.abs(t-top)>4){ls.push('');top=t}ls[ls.length-1]+=s.textContent});
    if(ls.length===2){const wd=ws.map(s=>s.getBoundingClientRect().width);let best=1,bd=1e9;for(let k=1;k<wd.length;k++){const a=wd.slice(0,k).reduce((x,y)=>x+y,0),b=wd.slice(k).reduce((x,y)=>x+y,0);if(Math.max(a,b)<bd){bd=Math.max(a,b);best=k}}const t=ws.map(s=>s.textContent);ls[0]=t.slice(0,best).join('');ls[1]=t.slice(best).join('')}
-   hd.textContent='';o.fs=parseFloat(getComputedStyle(hd).fontSize);o.sp=ls.map(l=>{const sp=h('span',null,l.trim());hd.appendChild(sp);return sp});hd.style.fontWeight='';o._w=0});
+   hd.textContent='';o.fs=parseFloat(getComputedStyle(hd).fontSize);o.sp=ls.map((l,li)=>{const sp=h('span',null,li<ls.length-1?l.trim()+' ':l.trim());hd.appendChild(sp);return sp});hd.style.fontWeight='';o._w=0});
   /* measured only after every title has its final lines: the column is centred, so one title changing height moves all the others.
      In the scene's own pixels: the depth between sections may have it a little smaller at that moment (a resize, a late font, the page finishing its load),
      and the liquid is drawn inside the scene, so it lands on the letters either way */
