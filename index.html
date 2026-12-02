@@ -1455,6 +1455,14 @@ html{scrollbar-gutter:stable}
 .rl.dragging .rl-gl{cursor:grabbing}.rl.dragging{user-select:none;-webkit-user-select:none}
 .rl-top{position:absolute;left:var(--rp);top:var(--rt);z-index:3;pointer-events:none}
 .rl-top .kicker{margin-bottom:14px}.rl-top .kicker:before{width:6px;height:6px}
+/* real brands / fictional brands: two reels, one switch above the heading; a white block slides under the one that runs */
+.rl-sw{position:relative;display:inline-flex;margin-bottom:18px;padding:3px;border:1px solid #2a2a2e;pointer-events:auto}
+.rl-sw button{position:relative;z-index:1;display:inline-flex;align-items:center;gap:9px;height:34px;padding:0 15px;font-size:12px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:#8E8E96;transition:color .4s}
+.rl-sw button em{font-style:normal;font-size:10px;font-weight:500;letter-spacing:.04em;font-variant-numeric:tabular-nums;opacity:.6}
+.rl-sw button:not(.on):hover{color:#fff}.rl-sw button.on{color:#0a0a0a;cursor:default}
+.rl-sw button:focus-visible{outline:1px solid #fff;outline-offset:2px}
+.rl-sw i{position:absolute;z-index:0;left:0;top:3px;bottom:3px;width:0;background:#fff;transition:transform .55s cubic-bezier(.16,1,.3,1),width .55s cubic-bezier(.16,1,.3,1)}
+@media (max-width:760px){.rl-sw{margin-bottom:12px}.rl-sw button{height:30px;padding:0 10px;font-size:11px;letter-spacing:.08em;gap:6px}}
 .rl-h{font-size:clamp(30px,3.6vw,60px);font-weight:600;letter-spacing:-.045em;line-height:1}
 /* the live site: a window laid exactly over the still of its first screen, shown only when the reel has settled */
 .rl-frame{position:absolute;z-index:4;opacity:0;transition:opacity .2s;pointer-events:none;cursor:pointer}
@@ -1738,20 +1746,29 @@ raf=requestAnimationFrame(loop);
   el.appendChild(W_);if(wi<a.length-1)el.appendChild(document.createTextNode(' '))})};
  const fade=(el,fn)=>{el.style.opacity=0;setTimeout(()=>{fn();el.style.opacity=1},RM?0:230)};
  sec.classList.add('alt');window.sphereOff=true;
+  /* real brands (the ones with a case study) and fictional ones are two reels; the switch above the heading picks which one runs.
+     Each reel counts its own projects, its arrows stop at its own ends, and it comes back to the project it was left on; the leaving reel fades and drifts out while the other one comes in */
+  const GR=[{l:'Real brands',ix:PJ.map((q,i)=>i).filter(i=>PJ[i].c2)},{l:'Fictional brands',ix:PJ.map((q,i)=>i).filter(i=>!PJ[i].c2)}].filter(g=>g.ix.length);
+  GR.forEach(g=>{g.lo=g.ix[0];g.hi=g.ix[g.ix.length-1]});
+  const GOK=GR.length>1&&GR.every(g=>g.hi-g.lo+1===g.ix.length);
+  let gi=-1,lo=0,hi=N-1,old=null,gin=1;const inG=i=>i>=lo&&i<=hi;
+  const sw=h('div','rl-sw'),swI=h('i');sw.setAttribute('role','tablist');sw.setAttribute('aria-label','Which brands');sw.appendChild(swI);
+  const sb=GR.map((g,k)=>{const b=h('button');b.type='button';b.setAttribute('role','tab');b.append(h('span',null,g.l),h('em',null,pad2(g.ix.length)));b.addEventListener('click',()=>setG(k,true));sw.appendChild(b);return b});
+  let swOn=false;const swPos=()=>{const b=sb[gi];if(!b||!b.offsetWidth)return;if(!swOn)swI.style.transition='none';swI.style.width=b.offsetWidth+'px';swI.style.transform=`translateX(${b.offsetLeft}px)`;if(!swOn){swI.offsetWidth;swI.style.transition='';swOn=true}};
  /* ---- markup ---- */
  const st=h('div','rl');sec.appendChild(st);
  const cv=h('canvas','rl-gl');cv.setAttribute('aria-hidden','true');
- const top=h('div','rl-top');top.append(h('p','kicker','Concept'),h('h2','rl-h','Selected work'));
+ const top=h('div','rl-top');top.append(GOK?sw:h('p','kicker','Work'),h('h2','rl-h','Selected work'));
  const fr=h('div','rl-frame'),bar=h('div','rl-bar'),dots=h('span','bw-dots'),url=h('span','rl-url');dots.append(h('i'),h('i'),h('i'));bar.append(dots,url);
  const vw=h('div','rl-view'),ps=h('img','rl-ps'),site=h('iframe','rl-site');ps.alt='';ps.decoding='async';ps.draggable=false;site.title='Live site';site.setAttribute('tabindex','-1');vw.append(ps,site);
  const lv=h('button','bw-live');lv.type='button';lv.append(h('span',null,'Explore the site'),h('i',null,'↗'));fr.append(bar,vw,lv);
- const txt=h('div','rl-txt'),num=h('div','rl-num'),nb=h('b',null,'01'),nm=h('h3','rl-nm');num.append(nb,h('span',null,'/ '+pad2(N)));txt.append(num,nm);
+ const txt=h('div','rl-txt'),num=h('div','rl-num'),nb=h('b',null,'01'),nm=h('h3','rl-nm');const numT=h('span',null,'/ '+pad2(N));num.append(nb,numT);txt.append(num,nm);
  const side=h('div','rl-side'),hl=h('p','rl-hl'),ob=h('button','rl-open');ob.type='button';ob.append(h('span',null,'Open project'),h('i',null,'↗'));side.append(hl,ob);
  const rail=h('nav','rl-rail');rail.setAttribute('aria-label','Projects');
  const arr=h('div','rl-arr'),pv=h('button',null,'←'),nx=h('button',null,'→');pv.type=nx.type='button';pv.setAttribute('aria-label','Previous project');nx.setAttribute('aria-label','Next project');arr.append(pv,nx);
  st.append(cv,top,fr,txt,side,rail,arr);
  /* ---- the reel's position: t is where it is going, p where it is ---- */
- const S={p:0,t:0,v:0,drag:false,go(i){this.t=cl(Math.round(i),0,N-1)},
+ const S={p:0,t:0,v:0,drag:false,go(i){this.t=cl(Math.round(i),lo,hi)},
   tick(dt){if(RM){this.p=this.t;this.v=0;return}const om=this.drag?17:5.4;for(let n=0;n<2;n++){const h2=dt/2;this.v+=(om*om*(this.t-this.p)-2*om*this.v)*h2;this.p+=this.v*h2}if(Math.abs(this.t-this.p)<1e-4&&Math.abs(this.v)<1e-3){this.p=this.t;this.v=0}}};
  const rb=PJ.map((q,i)=>{const b=h('button',null,pad2(i+1));b.type='button';b.setAttribute('aria-label',q.name);b.addEventListener('click',()=>S.go(i));rail.appendChild(b);return b});
  pv.addEventListener('click',()=>S.go(Math.round(S.t)-1));nx.addEventListener('click',()=>S.go(Math.round(S.t)+1));
@@ -1799,8 +1816,9 @@ raf=requestAnimationFrame(loop);
    if(im.naturalWidth>need*1.25){scratch.width=need;scratch.height=Math.round(need*r);sx.imageSmoothingQuality='high';sx.drawImage(im,0,0,scratch.width,scratch.height);s=scratch}const a=mkT(s);
    scratch.width=64;scratch.height=Math.max(8,Math.round(64*r));if('filter' in sx)sx.filter='blur(1.2px)';sx.drawImage(im,0,0,scratch.width,scratch.height);if('filter' in sx)sx.filter='none';tex[i][k]={s:a,b:mkT(scratch)}}
   catch(e){tex[i][k]=false;if(!st.classList.contains('nogl')){st.classList.add('nogl');gl=null}}}
- function sync(c){if(!gl)return;let n=0;for(let d=0;d<=2&&n<3;d++)for(const i of d?[c+d,c-d]:[c]){if(i<0||i>=N)continue;for(const k of KS){if(n>=3)break;if(tex[i][k]===undefined&&ims[i][k]){upload(i,k);n++;if(!gl)return}}}
-  for(let i=0;i<N;i++)if(Math.abs(i-c)>3)for(const k of KS){const T=tex[i][k];if(T){gl.deleteTexture(T.s);gl.deleteTexture(T.b);delete tex[i][k]}}}
+ function sync(c){if(!gl)return;let n=0;const L=[];for(let d=0;d<=2;d++)for(const i of d?[c+d,c-d]:[c])if(i>=0&&i<N&&inG(i))L.push(i);if(GOK)GR.forEach(g=>[g.lo,g.lo+1].forEach(i=>{if(i<=g.hi&&!L.includes(i))L.push(i)}));
+   for(const i of L)for(const k of KS){if(n>=3)break;if(tex[i][k]===undefined&&ims[i][k]){upload(i,k);n++;if(!gl)return}}
+   for(let i=0;i<N;i++)if(Math.abs(i-c)>3&&!L.includes(i)&&!(old&&i>=old.lo&&i<=old.hi))for(const k of KS){const T=tex[i][k];if(T){gl.deleteTexture(T.s);gl.deleteTexture(T.b);delete tex[i][k]}}}
  const drop=()=>{if(gl)for(let i=0;i<N;i++)for(const k of KS){const T=tex[i][k];if(T){gl.deleteTexture(T.s);gl.deleteTexture(T.b)}delete tex[i][k]}};
  /* ---- layout ---- */
  function size(){W=st.clientWidth;H=st.clientHeight;dpr=Math.min(devicePixelRatio||1,2);cv.width=W*dpr|0;cv.height=H*dpr|0;const mob=W<760;
@@ -1824,27 +1842,39 @@ raf=requestAnimationFrame(loop);
  const siteOn=i=>{siteOff();const q=PJ[i];if(!q.site){fr.classList.add('nosite');return}
   if(window.siteKnown)fr.classList.toggle('nosite',window.siteKnown(q.site)!==true);siteT=setTimeout(()=>{(window.siteOk?window.siteOk(q.site):Promise.resolve(true)).then(ok=>{if(cur!==i)return;fr.classList.toggle('nosite',!ok);if(ok&&vis&&was&&!window.ovOpen&&!site.dataset.on)frameOn(site,q.site)})},350)};
  site.addEventListener('load',()=>{if(site.dataset.on)setTimeout(()=>{if(site.dataset.on)vw.classList.add('on')},600)});
- function setText(i){if(cur!==null&&cur!==i)dispatchEvent(new CustomEvent('pl:reel',{detail:{dir:Math.sign(i-cur),i}}));cur=i;const q=PJ[i];pv.disabled=i===0;nx.disabled=i===N-1;nb.textContent=pad2(i+1);num.setAttribute('aria-label',(i+1)+' / '+N);roll(nm,q.name);fade(hl,()=>{hl.textContent=q.hl});url.textContent=q.siteUrl||'';site.title=q.name+' live site';
+ function setText(i){if(cur!==null&&cur!==i)dispatchEvent(new CustomEvent('pl:reel',{detail:{dir:Math.sign(i-cur),i}}));cur=i;const q=PJ[i];pv.disabled=i===lo;nx.disabled=i===hi;nb.textContent=pad2(i-lo+1);num.setAttribute('aria-label',(i-lo+1)+' / '+(hi-lo+1));roll(nm,q.name);fade(hl,()=>{hl.textContent=q.hl});url.textContent=q.siteUrl||'';site.title=q.name+' live site';
   rb.forEach((b,j)=>b.classList.toggle('on',j===i));fr.classList.remove('nosite');ps.src=IMT(q.id,'poster');if(was)siteOn(i)}
+  function setG(k,anim){if(!GOK||k===gi)return;const dir=k>gi?1:-1;
+   if(gi>=0)GR[gi].at=cl(Math.round(S.t),lo,hi);if(anim&&gl&&!RM&&gi>=0){old={lo,hi,p:S.p,a:1,dir};gin=0}
+   gi=k;lo=GR[k].lo;hi=GR[k].hi;sb.forEach((b,j)=>{b.classList.toggle('on',j===k);b.setAttribute('aria-selected',j===k?'true':'false')});swPos();
+   rb.forEach((b,j)=>{b.style.display=inG(j)?'':'none';b.textContent=pad2(j-lo+1)});numT.textContent='/ '+pad2(hi-lo+1);
+   if(anim){const to=GR[k].at!=null?GR[k].at:lo;S.t=to;S.p=RM?to:to-.35*dir;S.v=0}else{S.t=S.p=cl(Math.round(S.t),lo,hi);S.v=0}}
+  setG(0,false);
  const PX=.3,PY=.06;
  function quad(tx,x,y,w,hh,F,A,tl,tr){if(!tx)return;gl.uniform4f(U_.Q,x/W*2-1,1-y/H*2,w*(1+2*PX)/W,hh*(1+2*PY)/H);gl.uniform1f(U_.F,F);gl.uniform1f(U_.A,A);gl.uniform2f(U_.TS,tl,tr);
   gl.activeTexture(gl.TEXTURE0);gl.bindTexture(gl.TEXTURE_2D,tx.s);gl.activeTexture(gl.TEXTURE1);gl.bindTexture(gl.TEXTURE_2D,tx.b);gl.drawArrays(gl.TRIANGLE_STRIP,0,4)}
- function tick(t,dt){if(!inited)init();if(!geo)size();S.tick(dt);const p=S.p,i0=cl(Math.round(p),0,N-1);if(i0!==cur)setText(i0);
+ function tick(t,dt){if(!inited)init();if(!geo)size();if(GOK){const r=cl(Math.round(S.t),0,N-1);if(!inG(r)){const k=GR.findIndex(g=>r>=g.lo&&r<=g.hi);if(k>=0)setG(k,false)}}
+   S.tick(dt);const p=S.p,i0=cl(Math.round(p),lo,hi);if(i0!==cur)setText(i0);
   const tv=cl(-S.v/2.4,-1,1);Vs+=(tv-Vs)*(1-Math.exp(-dt*(Math.abs(tv)>Math.abs(Vs)?14:4)));if(Math.abs(Vs)<.004)Vs=0;
   const g=geo,settled=!gl||(Math.abs(p-i0)<.03&&Math.abs(Vs)<.06);if(settled!==was){was=settled;fr.classList.toggle('on',settled);side.style.opacity=settled?1:0;if(settled)siteOn(i0);else siteOff()}
   if(!gl)return;sync(i0);gl.viewport(0,0,cv.width,cv.height);gl.clearColor(0,0,0,0);gl.clear(gl.COLOR_BUFFER_BIT);
   gl.uniform2f(U_.PD,PX/(1+2*PX),PY/(1+2*PY));gl.uniform1f(U_.t,t/1000);gl.uniform1f(U_.V,RM?0:Vs);gl.uniform1i(U_.T,0);gl.uniform1i(U_.B,1);
-  const ord=PJ.map((q,i)=>i).filter(i=>Math.abs(i-p)<2.6&&tex[i].poster).sort((a,b)=>Math.abs(b-p)-Math.abs(a-p));
-  if(!g.mob){ord.forEach(i=>{const d=i-p,ad=Math.abs(d),f=ss(cl(ad)),sc=1-.1*f,A=1-cl(ad-1.6)/.9,T=tex[i];if(A<=0)return;
+   const draw=(i,p,AM)=>{const T=tex[i];if(!T||!T.poster)return;
+   if(!g.mob){const d=i-p,ad=Math.abs(d),f=ss(cl(ad)),sc=1-.1*f,A=(1-cl(ad-1.6)/.9)*AM;if(A<=0)return;
     const xl=g.x0+d*(g.SW+g.gap)+(1-sc)*g.SW*(d<0?1:0),w=g.cw*sc,hh=g.ch*sc,gg=g.g*sc,rw=g.rw*sc,xr=xl+w+gg,y0=g.cy-hh/2,hsl=rw*9/16,wp=(rw-gg)/2,hp=wp*1.25;
     /* outer edges of the spread carry the tail: the site's left edge, the right edges of the slide and of the last post */
     quad(T.s1,xr+rw/2,y0+hsl/2,rw,hsl,f,A,0,1);quad(T.p1,xr+wp/2,y0+hsl+gg+hp/2,wp,hp,f,A,0,0);quad(T.p2,xr+wp+gg+wp/2,y0+hsl+gg+hp/2,wp,hp,f,A,0,1);
-    quad(T.poster,xl+w/2,g.cy,w,hh,f,A,1,0)});return}
-  ord.forEach(i=>{const d=i-p,ad=Math.abs(d),f=ss(cl(ad)),sc=1-.36*f,x=W/2+Math.sign(d)*(ad<=1?ad*g.D1:g.D1+(ad-1)*g.D2),w=g.cw*sc,hh=g.ch*sc,A=1-cl(ad-1.4)/1.2,T=tex[i];
+     quad(T.poster,xl+w/2,g.cy,w,hh,f,A,1,0);return}
+   {const d=i-p,ad=Math.abs(d),f=ss(cl(ad)),sc=1-.36*f,x=W/2+Math.sign(d)*(ad<=1?ad*g.D1:g.D1+(ad-1)*g.D2),w=g.cw*sc,hh=g.ch*sc,A=(1-cl(ad-1.4)/1.2)*AM;if(A<=0)return;
    /* its slide and two posts sit under the site, left-aligned; only the outer ends of the row carry a tail */
    const hs=g.hs*sc,gg=g.g*sc,y=g.cy+hh/2+gg+hs/2,x0=x-w/2,ws=hs*16/9,wp=hs*.8;
    quad(T.s1,x0+ws/2,y,ws,hs,f,A,1,0);quad(T.p1,x0+ws+gg+wp/2,y,wp,hs,f,A,0,0);quad(T.p2,x0+ws+gg+wp+gg+wp/2,y,wp,hs,f,A,0,1);
-   quad(T.poster,x,g.cy,w,hh,f,A,1,1)})}
+    quad(T.poster,x,g.cy,w,hh,f,A,1,1)}};
+   /* the leaving reel drifts on the way it was sent and fades in a third of a second, its edges trailing; the new one fades in as it settles */
+   if(old){old.a-=dt/.34;old.p+=old.dir*dt*1.4;if(old.a<=0)old=null}
+   if(old){gl.uniform1f(U_.V,RM?0:-old.dir*.5);for(let i=old.lo;i<=old.hi;i++)if(Math.abs(i-old.p)<2.6)draw(i,old.p,ss(cl(old.a)))}
+   gin=Math.min(1,gin+dt/.45);gl.uniform1f(U_.V,RM?0:Vs);
+   PJ.map((q,i)=>i).filter(i=>inG(i)&&Math.abs(i-p)<2.6).sort((a,b)=>Math.abs(b-p)-Math.abs(a-p)).forEach(i=>draw(i,p,ss(gin)))}
  /* ---- controls ---- */
  const inView=()=>{const r=st.getBoundingClientRect();return r.top<innerHeight*.4&&r.bottom>innerHeight*.6};
  addEventListener('keydown',e=>{if(window.ovOpen||!inView())return;if(e.key==='ArrowRight'){e.preventDefault();S.go(Math.round(S.t)+1)}if(e.key==='ArrowLeft'){e.preventDefault();S.go(Math.round(S.t)-1)}});
@@ -1852,7 +1882,7 @@ raf=requestAnimationFrame(loop);
     Explore button too (it sits over a good part of the preview on a phone); a swipe that started there does not open the site */
  let dg=null,dragged=0;st.addEventListener('pointerdown',e=>{if(e.target.closest('button:not(.bw-live),a')||e.button>0)return;dg={x:e.clientX,y:e.clientY,t0:Math.round(S.t),on:false,id:e.pointerId}});
  addEventListener('pointermove',e=>{if(!dg||e.pointerId!==dg.id||!geo)return;const dx=e.clientX-dg.x,dy=e.clientY-dg.y;if(!dg.on){if(Math.abs(dx)<8||Math.abs(dx)<Math.abs(dy)*1.2)return;dg.on=true;S.drag=true;st.classList.add('dragging')}
-  S.t=cl(dg.t0-dx/(geo.mob?geo.D1:geo.SW+geo.gap),-.2,N-.8)});
+  S.t=cl(dg.t0-dx/(geo.mob?geo.D1:geo.SW+geo.gap),lo-.2,hi+.2)});
  const dend=e=>{if(!dg||e.pointerId!==dg.id)return;if(dg.on){S.drag=false;st.classList.remove('dragging');let i=Math.round(S.t);if(i===dg.t0&&Math.abs(S.t-dg.t0)>.1)i=dg.t0+(S.t>dg.t0?1:-1);S.go(i);dragged=performance.now()}dg=null};addEventListener('pointerup',dend);addEventListener('pointercancel',dend);
  {let acc=0,lk=0;st.addEventListener('wheel',e=>{if(Math.abs(e.deltaX)<=Math.abs(e.deltaY))return;e.preventDefault();const t=performance.now();if(t<lk)return;acc+=e.deltaX;if(Math.abs(acc)>50){S.go(Math.round(S.t)+(acc>0?1:-1));acc=0;lk=t+520}},{passive:false})}
  /* a click on a neighbour brings it to the centre; a click on the spread in the centre opens the project */
@@ -1870,7 +1900,7 @@ raf=requestAnimationFrame(loop);
   if(!ld)addEventListener('load',()=>{ld=true;go()},{once:true});if(!hc){addEventListener('headcoarse',()=>{hc=true;go()},{once:true});setTimeout(()=>{hc=true;go()},10000)}go()}
  new IntersectionObserver(e=>{const v=e[0].isIntersecting;if(v===vis)return;vis=v;if(!v){siteOff();lt=0}else if(cur>=0&&was)siteOn(cur)},{rootMargin:'200px'}).observe(st);
  addEventListener('ovclose',()=>{if(vis&&cur>=0&&was)setTimeout(()=>{if(!window.ovOpen&&was)siteOn(cur)},500)});
- addEventListener('resize',()=>{size()});(document.fonts&&document.fonts.ready||Promise.resolve()).then(()=>size());
+ addEventListener('resize',()=>{size();swOn=false;swPos()});(document.fonts&&document.fonts.ready||Promise.resolve()).then(()=>{size();swOn=false;swPos()});
  (function loop(t){requestAnimationFrame(loop);if(!vis||window.ovOpen){lt=0;return}const dt=Math.min(.05,lt?(t-lt)/1000:.016);lt=t;tick(t,dt)})(0);
  window.__reelS=S;
 })();
