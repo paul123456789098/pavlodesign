@@ -6,11 +6,11 @@
 <title>Pavlo Lobodiuk</title>
 <script>window.LITE=matchMedia("(pointer:coarse)").matches&&!matchMedia("(any-pointer:fine)").matches&&Math.min(screen.width,screen.height)<700;
 if(/^#./.test(location.hash)){window.__H=location.hash;try{history.replaceState(history.state,"",location.pathname+location.search)}catch(e){}}</script>
-<meta name="description" content="AI Generalist · Lead Brand Designer · Barcelona, Spain">
+<meta name="description" content="Lead Brand &amp; Marketing Designer · I direct, AI executes · Barcelona, Spain">
 <meta name="theme-color" content="#060607">
 <meta property="og:type" content="website">
 <meta property="og:title" content="Pavlo Lobodiuk">
-<meta property="og:description" content="AI Generalist · Lead Brand Designer · Barcelona, Spain">
+<meta property="og:description" content="Lead Brand &amp; Marketing Designer · I direct, AI executes · Barcelona, Spain">
 <meta property="og:image" content="https://pavlodesign.com/og.jpg"><meta property="og:url" content="https://pavlodesign.com/"><link rel="canonical" href="https://pavlodesign.com/">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" type="image/png" href="favicon.png">
@@ -377,7 +377,7 @@ main{position:relative;z-index:2;background:var(--bg)}
     <div class="hero-card" id="heroCard">
       <canvas class="hero-gl" id="heroGl" aria-hidden="true"></canvas><video id="heroVid" muted playsinline style="display:none"></video>
       <div class="hero-meta">
-        <p class="up">AI Generalist · Lead Brand Designer</p>
+        <p class="up">Lead Brand &amp; Marketing Designer</p>
         <p class="r up">Barcelona, Spain</p>
       </div>
       <div class="hero-name" aria-label="Pavlo">PAVLO</div>
@@ -389,7 +389,7 @@ main{position:relative;z-index:2;background:var(--bg)}
 
   <section class="sec wrap about-sec" id="aboutSec">
     <div class="about-pin"><div class="intro">
-      <p class="reveal-words" id="about">Ten years in design, the last three running production on AI. I set the idea, the story and the rules, the engine produces the volume. You get more directions, faster, with the same taste behind every one of them.</p>
+      <p class="reveal-words" id="about">Ten years in brand and marketing design. I set the idea, the story and the rules. AI produces the volume, and nothing ships until I've checked it. You get more directions, faster, with the same taste behind every one of them.</p>
     </div></div>
     
   </section>
@@ -478,8 +478,8 @@ const PROJECTS=[
   tags:['Unsolicited concept','Website','Posts'],hl:'Transforming Businesses with AI, Data & Digital Innovation',desc:'CloverStone helps enterprises put data and AI to work. This is my concept for the brand: a website and a set of posts built around a glass clover. It was not commissioned or paid for: it is my own proposal to the brand. The people and names in it are fictional.'}
 ];
 const ROLES=[
- {t:'AI Generalist · Lead Brand Designer',co:'Storyly · Contract',meta:'Feb 2026 – Present · London, United Kingdom · Remote',y:[2026,2026],lg:'storyly',p:'Brand and design lead for a product company that ships fast. I turn what the company stands for into one visual language and carry it everywhere: product, website, marketing. AI handles the volume, I handle the taste.'},
- {t:'Lead AI Generalist · Lead Graphic Designer',co:'Parimatch · Contract',meta:'Jul 2025 – Mar 2026 · Barcelona, Spain · Remote',y:[2025,2026],lg:'parimatch',p:'Set up AI design production for a global betting brand working in more than ten countries. I led a remote team, wrote the playbook they worked by and taught them to use generative AI without losing control of the result. My own hands made the AI video and photo for campaigns, finished in Photoshop and After Effects, in a category where every image also has to pass a regulator.'},
+ {t:'Lead Brand & Marketing Designer',co:'Storyly · Contract',meta:'Feb 2026 – Present · London, United Kingdom · Remote',y:[2026,2026],lg:'storyly',p:'Brand and design lead for a product company that ships fast. I turn what the company stands for into one visual language and carry it everywhere: product, website, marketing. AI handles the volume, I handle the taste.'},
+ {t:'Lead Graphic Designer · AI Production Lead',co:'Parimatch · Contract',meta:'Jul 2025 – Mar 2026 · Barcelona, Spain · Remote',y:[2025,2026],lg:'parimatch',p:'Set up AI design production for a global betting brand working in more than ten countries. I led a remote team, wrote the playbook they worked by and taught them to use generative AI without losing control of the result. My own hands made the AI video and photo for campaigns, finished in Photoshop and After Effects, in a category where every image also has to pass a regulator.'},
  {t:'Lead Brand Designer',co:'apiphani · Contract',meta:'Feb 2024 – Mar 2026 · Boston, USA · Remote',y:[2024,2026],lg:'apiphani',p:'Brand lead for a B2B technology company, two years and a full rebrand. I rebuilt the identity and its rules so the product, the website, the ads and the sales decks finally told one story, and brought AI into the marketing workflow so ideas, mockups and campaign assets took days instead of weeks. The same brand went into pitch decks for investors and into printed materials for stores.'},
  {t:'Motion Design Lead',co:'Eventige Media Group · Full-time',meta:'Sep 2022 – Nov 2023 · New York, USA · Remote',y:[2022,2023],lg:'eventige',p:'Led motion design at an agency making ads for consumer goods, fashion, food and pharma brands. Video, static and animated banners for Google, Meta, TikTok and Bing, plus creative audits for clients who wanted to know why their visuals were not working. This is where AI first entered my production line: more ideas per campaign in the same amount of time.'},
  {t:'Lead Graphic Designer',co:'Sigma Digital · Full-time',meta:'Aug 2020 – Jul 2022 · Kyiv, Ukraine · Hybrid',y:[2020,2022],lg:'sigma',p:'Lead designer for digital campaigns and the person who set up how a growing design team worked. I turned research and strategy briefs into campaign visuals, led and mentored the team, and sat next to the media buyers so the creative fit the way the campaigns actually ran.'}
@@ -1135,7 +1135,7 @@ requestAnimationFrame(shLoop);
  const pal=(x,al)=>{x=Math.max(0,Math.min(1,x));let k=0;while(k<PS.length-2&&x>PS[k+1][0])k++;const [x0,c0]=PS[k],[x1,c1]=PS[k+1];const f=(x-x0)/(x1-x0);const c=c0.map((v,i)=>Math.round(v+(c1[i]-v)*f));return `rgba(${c[0]},${c[1]},${c[2]},${al.toFixed(3)})`};
  let lastNow=0,wS=300,amp=0;const chain=[];
  const HV=()=>window.HTYPE||'a';
- const labs=[];['AI Generalist · Lead Brand Designer','Barcelona, Spain','Storyly · Contract'].forEach(t=>{const d=document.createElement('div');d.className='hero-lab';d.innerHTML='<i></i><span></span>';d.querySelector('span').textContent=t;d.setAttribute('aria-hidden','true');card.appendChild(d);labs.push(d)});
+ const labs=[];['Lead Brand & Marketing Designer','Barcelona, Spain','Storyly · Contract'].forEach(t=>{const d=document.createElement('div');d.className='hero-lab';d.innerHTML='<i></i><span></span>';d.querySelector('span').textContent=t;d.setAttribute('aria-hidden','true');card.appendChild(d);labs.push(d)});
  function headBox(){const hr=document.getElementById('head').getBoundingClientRect(),cr=cv.getBoundingClientRect();
   return {x:(hr.left-cr.left)*dpr,y:(hr.top-cr.top)*dpr,w:hr.width*dpr,h:hr.height*dpr}}
  const fit=(word,wt,target)=>{tx.font=`${wt} 100px ${fam}`;return 100*target/tx.measureText(word).width};
@@ -1149,7 +1149,7 @@ requestAnimationFrame(shLoop);
    for(let r=0;r<rows;r++)for(let c=0;c<cols;c++){const k=(c+r*5)%seq.length;cells.push({ch:seq[k],x:(c+.5)*cw,y:(r+.78)*f*.98,w:300,al:0,rn:Math.random()})}
    Object.assign(lay,{f,cells,cw})}
   else if(v==='d'){/* one headline that rewrites itself, shared letters slide into their new places */
-   const L=['PAVLO LOBODIUK','AI GENERALIST','LEAD BRAND DESIGNER','BARCELONA, SPAIN','STORYLY · CONTRACT'];
+   const L=['PAVLO LOBODIUK','LEAD BRAND DESIGNER','I DIRECT · AI EXECUTES','BARCELONA, SPAIN','STORYLY · CONTRACT'];
    let f=100;tx.font=`500 ${f}px ${fam}`;const mw=Math.max(...L.map(s=>tx.measureText(s).width));f=Math.min(f*(W*(mob?.9:.27))/mw,H*.1);tx.font=`500 ${f}px ${fam}`;
    const lines=L.map(s=>{let x=0;return [...s].map(c=>{const w=tx.measureText(c).width;const o={c,x:x+w/2};x+=w;return o})});
    Object.assign(lay,{f,lines,li:0,t0:-1,x0:lay.pad,y0:mob?H*.2:H*.5,glyphs:lines[0].map(g=>({c:g.c,x:g.x,y:0,ox:g.x,tx:g.x,a:1,ta:1,oa:1}))})}
@@ -1691,7 +1691,7 @@ raf=requestAnimationFrame(loop);
 (()=>{window.HTYPE='d';try{localStorage.removeItem('pvHero');if(/#h=/.test(location.hash))history.replaceState(null,'',location.pathname+location.search)}catch(e){}
  window.heroRelayout&&window.heroRelayout();
  const el=document.getElementById('heroLine');if(!el)return;
- const L=['PAVLO LOBODIUK','AI GENERALIST','LEAD BRAND DESIGNER','BARCELONA, SPAIN'];
+ const L=['PAVLO LOBODIUK','LEAD BRAND DESIGNER','I DIRECT · AI EXECUTES','BARCELONA, SPAIN'];
  const RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
  const fam='"Funnel Sans",system-ui,sans-serif';const mc=document.createElement('canvas').getContext('2d');
  let cur=null;
