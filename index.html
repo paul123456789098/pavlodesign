@@ -237,6 +237,7 @@ main{position:relative;z-index:2;background:var(--bg)}
 .foot-btn:hover i{transform:translate(3px,-3px)}
 .foot-top{align-items:flex-end}
 .foot-links{flex:none;display:flex;flex-direction:column;gap:10px;width:min(360px,100%);margin-bottom:.5em;will-change:transform}
+.foot-av{display:flex;flex-direction:column;gap:10px;padding:0 0 14px}.foot-av small{font-size:11px;font-weight:600;letter-spacing:.16em;text-transform:uppercase;color:var(--mute)}.foot-av p{margin:0;font-size:17px;font-weight:500;line-height:1.4;letter-spacing:-.01em;color:var(--ink)}
 .fl{position:relative;display:grid;grid-template-columns:1fr 72px;align-items:stretch;height:72px;border:1px solid rgba(255,255,255,.2);background:rgba(10,8,22,.32);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);color:#fff;overflow:hidden;isolation:isolate;transition:color .45s var(--ease),border-color .45s}
 .fl .tx{display:flex;flex-direction:column;justify-content:center;gap:5px;padding:0 24px;min-width:0}
 .fl small{font-size:11px;font-weight:600;letter-spacing:.16em;text-transform:uppercase;opacity:.55}
@@ -427,8 +428,10 @@ main{position:relative;z-index:2;background:var(--bg)}
       <div class="foot-top">
         <h2 class="foot-cta" id="footCta">Let’s build something that moves.</h2>
         <div class="foot-links" id="footBtn">
+          <div class="foot-av"><small>Available for</small><p>Contract brand and marketing design. Remote, monthly or per project.</p></div>
           <a class="fl" href="mailto:1234lobodyk@gmail.com"><span class="tx"><span>Email</span></span><i aria-hidden="true">↗</i></a>
           <a class="fl" href="https://www.linkedin.com/in/ai-driven-design" target="_blank" rel="noopener"><span class="tx"><span>LinkedIn</span></span><i aria-hidden="true">↗</i></a>
+          <a class="fl" href="https://torquestudio.es/" target="_blank" rel="noopener"><span class="tx"><small>Design every week</small><span>Torque Studio</span></span><i aria-hidden="true">↗</i></a>
         </div>
       </div>
       <div class="copy"><span>Barcelona, Spain <b id="ftTime"></b></span></div>
@@ -645,7 +648,7 @@ const GL='ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz';
 function prepScramble(el){const t=el.textContent;el.dataset.t=t;el.textContent='';
   t.split(' ').forEach((w,wi,arr)=>{const wd=document.createElement('span');wd.className='wd';
     [...w].forEach(c=>{const s=document.createElement('span');s.className='c';s.textContent=c;s.dataset.c=c;s.style.opacity=0;wd.appendChild(s)});
-    el.appendChild(wd);if(wi<arr.length-1)el.appendChild(document.createTextNode(' '))});}
+    el.appendChild(wd);if(wi<arr.length-1)el.appendChild(document.createTextNode(' \u200b'))});}
 function runScramble(el){const cs=[...el.querySelectorAll('.c')];const start=performance.now();const per=34,cycles=7;
   function step(now){const k=(now-start)/per;let done=true;
     cs.forEach((s,i)=>{const local=k-i*0.9;if(local<0){done=false;return}
@@ -659,7 +662,7 @@ document.querySelectorAll('.scr').forEach(prepScramble);
 /* ---------------- word reveal ---------------- */
 const about=document.getElementById('about');
 (()=>{const ws=about.textContent.trim().split(/\s+/);about.textContent='';
- ws.forEach((w,i)=>{const s=document.createElement('span');s.className='w';s.textContent=w;about.appendChild(s);if(i<ws.length-1)about.appendChild(document.createTextNode(' '))})})();
+ ws.forEach((w,i)=>{const s=document.createElement('span');s.className='w';s.textContent=w;about.appendChild(s);if(i<ws.length-1)about.appendChild(document.createTextNode(' \u200b'))})})();
 const words=[...about.querySelectorAll('.w')];
 
 /* ---------------- intersection reveals ---------------- */
@@ -1537,7 +1540,7 @@ const txt=word?word.textContent:'';if(word)word.textContent='';
 const L=[...txt].map(c=>{const s=document.createElement('span');s.className='l';s.textContent=c;s.setAttribute('aria-hidden','true');word.appendChild(s);return {el:s,w:300,tw:300,cx:0}});
 const ctaTxt=cta.textContent;cta.setAttribute('aria-label',ctaTxt);cta.textContent='';const CH=[];
 ctaTxt.split(' ').forEach((w,wi,arr)=>{const wd=document.createElement('span');wd.className='wd';wd.setAttribute('aria-hidden','true');
- [...w].forEach(c=>{const s=document.createElement('span');s.className='ch';s.textContent=c;wd.appendChild(s);CH.push(s)});cta.appendChild(wd);if(wi<arr.length-1)cta.appendChild(document.createTextNode(' '))});
+ [...w].forEach(c=>{const s=document.createElement('span');s.className='ch';s.textContent=c;wd.appendChild(s);CH.push(s)});cta.appendChild(wd);if(wi<arr.length-1)cta.appendChild(document.createTextNode(' \u200b'))});
 
 /* fit the wordmark so it fills the width even at full weight */
 const fit=()=>{if(!word)return;const avail=inn.clientWidth-parseFloat(getComputedStyle(inn).paddingLeft)*2;word.style.fontSize='100px';
@@ -1746,7 +1749,7 @@ raf=requestAnimationFrame(loop);
  /* letters arrive one after another, rising out of a blur: the same move as the headline on the first screen (no masks, nothing is clipped) */
  const roll=(el,txt)=>{el.textContent='';el.setAttribute('aria-label',txt);let k=0;txt.split(' ').forEach((w,wi,a)=>{const W_=h('span');W_.style.cssText='display:inline-block;white-space:nowrap';
   [...w].forEach(c=>{const s=h('span','ch',c);s.setAttribute('aria-hidden','true');W_.appendChild(s);if(!RM)s.animate([{opacity:0,transform:'translateY(.4em)',filter:'blur(8px)'},{opacity:1,transform:'none',filter:'blur(0px)'}],{duration:900,delay:(k++)*18,easing:'cubic-bezier(.16,1,.3,1)',fill:'backwards'})});
-  el.appendChild(W_);if(wi<a.length-1)el.appendChild(document.createTextNode(' '))})};
+  el.appendChild(W_);if(wi<a.length-1)el.appendChild(document.createTextNode(' \u200b'))})};
  const fade=(el,fn)=>{el.style.opacity=0;setTimeout(()=>{fn();el.style.opacity=1},RM?0:230)};
  sec.classList.add('alt');window.sphereOff=true;
   /* real brands (the ones with a case study) and fictional ones are two reels; the switch above the heading picks which one runs.
