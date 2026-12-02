@@ -315,6 +315,7 @@ main{position:relative;z-index:2;background:var(--bg)}
 .c2-win video{background:var(--card)}
 
 .c2-moves{margin-top:clamp(90px,11vw,180px)}
+.c2-duel+.c2-live{margin-top:clamp(56px,6vw,96px)}
 
 /* generic up reveal */
 .up{opacity:0;transform:translateY(36px);filter:blur(10px);transition:opacity 1.1s var(--ease),transform 1.3s var(--ease),filter 1.1s var(--ease)}
@@ -1000,9 +1001,9 @@ function C2(p){const c=p.c2,d=c.duel;return `<div class="c2">
    <div class="c2-side is-a"><p class="c2-cap"><b>After</b><span>My version</span><em class="c2-st"></em></p><div class="c2-win"><video muted playsinline loop preload="metadata" poster="${CSI(d.vid+'-p')}" src="${CSI(d.vid,'mp4')}"></video></div></div>
    <div class="c2-bar"><span>Screen <b class="c2-k">0</b> of ${d.n}</span><i><u></u></i><span class="c2-note">${d.note}</span></div></div>
 
-  <div class="c2-moves">${c.moves.map((m,k)=>`<article class="c2-move rv"><div class="c2-txt"><span class="c2-n">${String(k+1).padStart(2,'0')}</span><h3>${m.t}</h3><p>${m.d}</p><p class="c2-w">${m.w}</p></div><div class="c2-vis"><img src="${CSI(m.a)}" alt="" width="1440" height="900" loading="lazy" decoding="async"></div></article>`).join('')}</div>
   <div class="c2-live rv"><p class="kicker">Try my version</p><p class="c2-meta">${c.meta.join(' · ')}</p></div>
   <div class="ov-hero ov-site"><div class="bw"><div class="bw-bar"><span class="bw-dots"><i></i><i></i><i></i></span><span class="bw-url">${p.siteUrl}</span></div><div class="bw-view"><img class="bw-poster" src="img/t/${p.id}-poster.webp" alt="" loading="lazy" decoding="async"><iframe class="bw-frame" title="${p.name} live site" data-src="${p.site}"></iframe></div></div><button class="bw-live bw-big" type="button" data-site="${p.site}" data-url="${p.siteUrl}"><span>Explore the site</span><i>↗</i></button></div>
+  <div class="c2-moves">${c.moves.map((m,k)=>`<article class="c2-move rv"><div class="c2-txt"><span class="c2-n">${String(k+1).padStart(2,'0')}</span><h3>${m.t}</h3><p>${m.d}</p><p class="c2-w">${m.w}</p></div><div class="c2-vis"><img src="${CSI(m.a)}" alt="" width="1440" height="900" loading="lazy" decoding="async"></div></article>`).join('')}</div>
   <div class="c2-live c2-posts rv"><p class="kicker">Social posts in the same style</p></div></div>`}
 /* the recording's own timeline: half a second still, then one unbroken calm scroll of N screens at 360 px a second (soft start and stop). The left page is moved by the same rule off the video's clock, so both are always at the same scroll. The video plays only while it is on screen */
 function C2INIT(root,scroller){root.querySelectorAll('.c2-duel').forEach(el=>{const v=el.querySelector('video'),im=el.querySelector('.c2-long'),H=+el.dataset.h,N=+el.dataset.n,L=JSON.parse(el.dataset.l),R=JSON.parse(el.dataset.r),sl=el.querySelector('.c2-side:not(.is-a) .c2-st'),sr=el.querySelector('.is-a .c2-st'),kk=el.querySelector('.c2-k'),pb=el.querySelector('.c2-bar u');
