@@ -286,12 +286,6 @@ main{position:relative;z-index:2;background:var(--bg)}
 /* case page: thesis, the real page and the concept scrolled side by side, three numbers, then each decision as text left and picture right */
 .c2-top{align-items:end}
 .c2-thesis{font-size:clamp(26px,2.9vw,46px);font-weight:600;letter-spacing:-.04em;line-height:1.02;color:var(--ink);margin-bottom:22px;max-width:17ch}
-.c2-nums{display:grid;grid-template-columns:repeat(3,1fr);margin:clamp(28px,3vw,44px) 0 clamp(90px,11vw,180px)}
-.c2-nums>div{padding-right:clamp(14px,1.6vw,26px)}
-.c2-nums>div+div{padding-left:clamp(14px,1.6vw,26px);border-left:1px solid var(--line)}
-.c2-nums dd{display:flex;align-items:baseline;gap:.22em;font-size:clamp(44px,5.6vw,96px);font-weight:600;letter-spacing:-.06em;line-height:.95}
-.c2-nums s{color:#4A4A50;text-decoration-thickness:.05em}.c2-nums i{font-style:normal;font-size:.42em;color:var(--mute);letter-spacing:0}
-.c2-nums dt{margin-top:14px;font-size:15px;color:#9A9AA0}
 .c2-move{display:grid;grid-template-columns:1fr 2fr;gap:clamp(24px,4vw,80px);align-items:start;padding:clamp(28px,3.4vw,52px) 0;border-top:1px solid var(--line)}
 .c2-txt{position:sticky;top:clamp(28px,3.4vw,52px)}
 .c2-n{display:block;font-size:13px;color:var(--mute);font-variant-numeric:tabular-nums;margin-bottom:clamp(40px,6vw,110px)}
@@ -305,7 +299,6 @@ main{position:relative;z-index:2;background:var(--bg)}
 .ov .c2 .rv{opacity:0;transform:translateY(26px);transition:opacity .9s cubic-bezier(.22,1,.36,1),transform 1.1s cubic-bezier(.22,1,.36,1);transition-delay:calc(var(--k,0) * 90ms)}
 .ov .c2 .rv.is-in{opacity:1;transform:none}
 @media (max-width:1000px){.c2-move{grid-template-columns:1fr}.c2-txt{position:static}.c2-n{margin-bottom:18px}.c2-live{flex-direction:column;gap:10px}.c2-meta{text-align:left}}
-@media (max-width:600px){.c2-nums{grid-template-columns:1fr}.c2-nums>div+div{padding-left:0;border-left:0;border-top:1px solid var(--line);margin-top:20px;padding-top:20px}}
 .c2-duel{display:grid;grid-template-columns:1fr 1fr;gap:clamp(10px,1.2vw,18px)}
 .c2-cap{display:flex;align-items:center;gap:12px;margin-bottom:12px;font-size:14px;color:#9A9AA0}
 .c2-cap b{font-size:11px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;padding:7px 9px;background:#232327;color:var(--ink)}
@@ -320,6 +313,8 @@ main{position:relative;z-index:2;background:var(--bg)}
 .c2-note{grid-column:1/-1;font-size:13px;color:var(--mute)}
 @media (max-width:700px){.c2-duel{grid-template-columns:1fr}.c2-st{font-size:14px}}
 .c2-win video{background:var(--card)}
+
+.c2-moves{margin-top:clamp(90px,11vw,180px)}
 
 /* generic up reveal */
 .up{opacity:0;transform:translateY(36px);filter:blur(10px);transition:opacity 1.1s var(--ease),transform 1.3s var(--ease),filter 1.1s var(--ease)}
@@ -462,7 +457,6 @@ const PROJECTS=[
    body:'Dalfilo’s bed linen is woven and printed by workshops near Bergamo. Its homepage opens on a sale. I rebuilt it with the brand’s own words, so the craft comes first and the price second.',
    meta:['Not commissioned: my own proposal to the brand','Art direction, design, build','People and names in it are fictional'],
    duel:{site:'dalfilo.com',long:'dal-full',H:10307,vid:'dal-scroll',n:9,l:[[0,'Sale and catalogue'],[6700,'Brand story, one banner'],[7900,'Retailers and footer']],r:[[0,'The product'],[1500,'Brand story, as a film'],[7300,'The fabrics']],note:'Both pages scrolled the same nine screens. Left: a full capture of dalfilo.com on 1 Dec 2026. Right: a recording of my concept.'},
-   nums:[['9','3','Screen where the brand’s story starts'],['58','0','Sale badges on the homepage'],['≈700','55','Links on the homepage']],
    moves:[{t:'The story is the scroll',d:'Scrolling flies one camera from the valley of Val Gandino, through the mill’s window, into the workshop: “Chi c’è dietro al filo?”, who is behind the thread.',w:'What makes Dalfilo different becomes what you remember.',a:'dal-d2b'},
     {t:'Fabrics by thread count, not by discount',d:'You choose Percalle 200, Raso 300 or Lino 110 next to a close-up of the weave, with the certificate under each.',w:'One number turns “is it cheap?” into “which one is right for me?”.',a:'dal-d3'},
     {t:'The workshop, step by step',d:'Five numbered steps from the first drawing to the cut.',w:'“Artigianale” stops being a slogan and becomes something you watched.',a:'dal-d4'},
@@ -474,7 +468,6 @@ const PROJECTS=[
    body:'Causa Prima opens on a coast of stone monuments, its strongest image, and leaves it after one screen for flat colour panels. I kept the brand’s headline, copy and product screens and let the monuments run the whole page, from a scale you can drag in the hero to the sunset that closes the pitch.',
    meta:['Not commissioned: my own proposal to the brand','Art direction, design, build','People and names in it are fictional'],
    duel:{site:'causaprima.com',long:'chase-full',H:8823,vid:'chase-scroll',n:8,l:[[0,'Headline over a landscape'],[850,'Backers, then the product'],[2200,'Automate, negotiate, forecast, steer'],[5300,'Integrations'],[5800,'One customer, three numbers'],[6600,'Press and FAQ']],r:[[0,'A scale you can drag'],[900,'The camera moves through the monuments'],[3100,'One platform: the product'],[6284,'Automate, negotiate, forecast, steer']],note:'Both pages scrolled the same eight screens, which is where the real page ends. Left: causaprima.com captured screen by screen in a browser on 1 Dec 2026, with the fixed header hidden after the first screen. Right: a recording of my concept.'},
-   nums:[['1','3','Screens the opening scene holds'],['0','1','Things to drag on the first screen'],['','4 of 4','Product stories kept word for word']],
    moves:[{t:'A negotiation you can drag',d:'The hero keeps the brand’s headline and adds a scale between two agents, marked “Drag”: your target 3%, Acme agrees 2%, 970 € saved on the invoice beside it.',w:'Agent-to-agent is an abstract promise. Here it is one gesture.',a:'chase-d1'},
     {t:'The camera walks through the monuments',d:'Scrolling does not leave the scene. It moves in on the scale, then pans out along the coast before the product appears.',w:'Three screens of one image give a finance product a place you remember.',a:'chase-d2'},
     {t:'Stone behind every product story',d:'Automate, negotiate, forecast and steer keep their copy and their interface cards. The flat colour panels behind them became photographs of carved stone from the same coast.',w:'The world of the hero and the proof of the product stop looking like two different sites.',a:'chase-d3'},
@@ -486,7 +479,6 @@ const PROJECTS=[
    body:'Spiko pays businesses a daily yield on idle cash. Its site is clear and well built, so I left the structure and the words alone and changed one thing: what you look at. Every currency became a minted coin you can turn, stack and count.',
    meta:['Not commissioned: my own proposal to the brand','Art direction, 3D, design, build','People and names in it are fictional'],
    duel:{site:'spiko.io',long:'spik-full',H:8382,vid:'spik-scroll',n:8,l:[[0,'Headline and a product screenshot'],[1300,'Crédit Agricole, then the yields'],[2400,'Totals and client logos'],[3050,'Idle-cash calculator'],[3900,'Loved by users'],[4700,'Safety, four slides'],[5500,'Who it is for'],[6350,'Backers'],[7150,'Sign up']],r:[[0,'A coin you can turn'],[900,'The account, opening on scroll'],[2700,'Crédit Agricole, yields as coins'],[4006,'Totals and client logos'],[4805,'Calculator, counted in coins'],[5778,'Loved by users'],[6797,'Safety, object by object']],note:'Both pages scrolled the same eight screens, which is where the real page ends. Left: a full capture of spiko.io on 1 Dec 2026; blocks that animate on the real site are shown in their resting state. Right: a recording of my concept.'},
-   nums:[['3','1','Screen where you first see a yield'],['0','4','Currencies to switch on the first screen'],['','11 of 11','Sections kept, in the same order']],
    moves:[{t:'A coin for each currency',d:'The first screen holds a minted coin instead of a product screenshot. Switch between dollar, euro, pound and franc and the coin shows that face, with its net yield beside it.',w:'The offer, a currency and a rate, is readable before the first scroll.',a:'spik-d1'},
     {t:'Yields you could pick up',d:'The four rates sit under their own coins, so the row reads as four things you can own rather than four numbers in boxes.',w:'A treasurer compares currencies. Now the page compares them the same way.',a:'spik-d2'},
     {t:'Idle cash, stacked',d:'The calculator that prices your idle cash sits next to stacks of the same coins.',w:'“Interest you should be earning” stops being a figure and becomes a pile.',a:'spik-d3'},
@@ -498,7 +490,6 @@ const PROJECTS=[
    body:'Opply’s agents source ingredients, place orders, chase suppliers and pay invoices for growing food and drink brands. The site explains that in panels of interface. I kept the copy and staged one order instead: as you scroll, a bottle of lemonade gets made while the agents’ log fills in beside it.',
    meta:['Not commissioned: my own proposal to the brand','Art direction, 3D, design, build','People and names in it are fictional'],
    duel:{site:'opply.com',long:'opply-full',H:10768,vid:'opply-scroll',n:9,l:[[0,'Headline on a gradient'],[800,'Meet Brain: four panels at once'],[2050,'Three ways to more profit'],[4450,'Not another tool'],[5250,'Why Opply'],[6050,'Always learning'],[7050,'Customer stories']],r:[[0,'An empty bottle'],[300,'Lemons, sugar, glass: sourced'],[1400,'Filled and approved'],[2000,'Labelled, capped, dispatched'],[2700,'Paid'],[3500,'Meet Brain'],[4300,'Agents'],[5800,'Intelligence'],[6400,'Network'],[7300,'Finance']],note:'Both pages scrolled the same nine screens. Left: a full capture of opply.com on 1 Dec 2026; blocks that animate on the real site are shown in their resting state. Right: a recording of my concept.'},
-   nums:[['0','1','Products on the first screen'],['','6','Steps of one order, played by your scroll'],['4','1','Brain panels on screen at once']],
    moves:[{t:'The product, at last',d:'The first screen keeps Opply’s headline and puts a glass bottle next to it, with lemons, sugar cubes and a blank label still in the air. A tag names the supplier and the price per kilo.',w:'A founder of a drinks brand sees their own job on the screen before reading what Opply is.',a:'opply-d1'},
     {t:'One order, start to finish',d:'Scrolling moves a single purchase order through its six steps: requested, sourced, approved, ordered, delivering, paid. The bottle fills, gets its label and its cap as the order moves.',w:'“End to end” is a phrase on every software site. Here it has a beginning and an end.',a:'opply-d2'},
     {t:'The agents narrate',d:'Orders, sourcing, compliance and Brain report in a live log beside the bottle, one message per step, in the wording Opply uses on its own site.',w:'You watch the work being done for you, which is the whole promise of the product.',a:'opply-d3'},
@@ -510,7 +501,6 @@ const PROJECTS=[
    body:'Bumbba sells a sofa-bed that comes out of a box small enough for a lift. On its shop that is a tile of text and a photo five screens down. I made it the opening scene: your scroll opens the box, and the sofa is standing in the room before the first benefit is named.',
    meta:['Not commissioned: my own proposal to the brand','Art direction, design, build','People and names in it are fictional'],
    duel:{site:'bumbba.com',long:'bumb-full',H:16969,vid:'bumb-scroll',n:5,l:[[0,'Sale bar, menu, two photos'],[750,'Three benefits, customer photos'],[2300,'Materials'],[3300,'The box'],[4300,'Product and price']],r:[[0,'An empty room and a box'],[1000,'The box opens'],[1900,'A sofa, in seconds'],[2500,'Three benefits'],[3800,'Why Bumbba?']],note:'Both pages scrolled the same five screens: the length of the concept’s opening scene. Left: a full capture of bumbba.com on 1 Dec 2026. Right: a recording of my concept.'},
-   nums:[['5','1','Screen where the box first appears'],['','241','Frames of film driven by your scroll'],['','0','Words changed in the headline']],
    moves:[{t:'An empty room and one box',d:'The first screen is a sunlit flat with a cardboard box on the tiles, under the brand’s own line: “It’s not only a sofa. It’s not only a bed.”',w:'A question is set before a single product photo: what is in the box?',a:'bumb-d1'},
     {t:'Your scroll opens it',d:'241 frames of film are tied to the scroll. The flaps fold back, the sofa lifts out and lands, as fast or as slowly as you move.',w:'“No assembly, ready in seconds” is not written. The visitor performs it with their own hand.',a:'bumb-d2'},
     {t:'Benefits arrive after the proof',d:'Made in Europe, free shipping, arrives in a small box: the three tiles from the shop slide in once the sofa is standing.',w:'By then the third one is not a promise. You just watched it.',a:'bumb-d3'},
@@ -522,7 +512,6 @@ const PROJECTS=[
    body:'LCKY Group runs nine gaming brands in regulated markets. Its site is a pastel template: three tiles, a news grid and a long column of logos. I kept the text and rebuilt the page out of what the business actually runs on: dice, chips and stacks.',
    meta:['Not commissioned: my own proposal to the brand','Art direction, 3D, design, build','People and names in it are fictional'],
    duel:{site:'lckygroup.com',long:'lcky-full',H:11143,vid:'lcky-scroll',n:9,l:[[0,'Welcome banner, three fact tiles'],[850,'Recent news'],[1700,'Brands, one block after another'],[6900,'Affiliates and safe play']],r:[[0,'Dice you can throw'],[900,'2018, the founding year'],[2500,'300+ people'],[4000,'Growth, in chip stacks'],[6300,'Nine brands on a wheel of chips']],note:'Both pages scrolled the same nine screens. Left: a full capture of lckygroup.com on 1 Dec 2026. Right: a recording of my concept.'},
-   nums:[['3','1','Company facts per screen'],['0','1','Things to play with on the first screen'],['','9','Brands, each minted as its own chip']],
    moves:[{t:'Four dice spell the name',d:'L, C, K and Y sit on the felt as dice. Drag them and they are thrown.',w:'On a gaming group’s site, the first thing a visitor does is play.',a:'lcky-d1'},
     {t:'One fact, one screen',d:'Founded in 2018, 300+ people, growth in regulated markets. Each number holds a screen of its own, with the brands’ chips lined up beneath it.',w:'Investors and regulators come for three numbers. They no longer share a row.',a:'lcky-d2'},
     {t:'Growth you can count',d:'“High Growth & Profitability” is drawn as stacks of chips that rise from left to right.',w:'A claim becomes a chart without a single axis.',a:'lcky-d3'},
@@ -534,7 +523,6 @@ const PROJECTS=[
    body:'Yaba builds and buys supplement and superfood brands. Its homepage speaks in soft colour shapes and sends you to another page to meet them. I kept the voice, swapped the abstract shapes for the thing Yaba actually sells, and gave each of the five brands a screen of its own.',
    meta:['Not commissioned: my own proposal to the brand','Art direction, 3D, design, build','People and names in it are fictional'],
    duel:{site:'yaba.life',long:'yaba-full',H:6181,vid:'yaba-scroll',n:5,l:[[0,'Headline over colour shapes'],[900,'About'],[1850,'“Our top brands”, one link'],[2700,'Join us'],[3550,'Blog'],[4450,'One quote, then the footer']],r:[[0,'Capsules, not shapes'],[900,'Better life, longer living'],[1976,'Mission and values'],[3469,'The brands, one by one']],note:'Both pages scrolled the same five screens, which is where the real page ends. Left: a full capture of yaba.life on 1 Dec 2026. Right: a recording of my concept.'},
-   nums:[['0','5','Brands introduced by name and story'],['1','0','Clicks before you meet a brand'],['0','4','Values stated on the homepage']],
    moves:[{t:'The product is the shape',d:'Yaba’s site speaks in abstract colour shapes. I made them literal: capsules and softgels drift behind the headline and follow you down the page.',w:'You know what the company sells before you read a word.',a:'yaba-d1'},
     {t:'Five brands, five screens',d:'NaturaleBio, Matcha DNA, Incite Nutrition, AETHERN, Purechimp. Each one holds the screen with its own line, a photograph and a way in, counted 01 to 05.',w:'A curator is judged by what it picked. Now the picks are the homepage.',a:'yaba-d2'},
     {t:'What Yaba believes, up front',d:'Mission, vision and the four values, Care, Eagerness, Curiosity and Feel good, now sit on the homepage instead of a page deeper.',w:'Brand owners and candidates, the two readers this site is for, get their answer on the first scroll.',a:'yaba-d3'},
@@ -546,7 +534,6 @@ const PROJECTS=[
    body:'CloverStone’s homepage is a dark template: grids of identical cards and not one image you could describe an hour later. I kept the brand’s own words and gave it one object, a glass clover cut from its name, then let that object carry the whole page.',
    meta:['Not commissioned: my own proposal to the brand','Art direction, 3D, design, build','People and names in it are fictional'],
    duel:{site:'cloverstone.ai',long:'clov-full',H:6370,vid:'clov-scroll',n:6,l:[[0,'Headline, stats, client logos'],[1500,'Partners'],[2100,'Eleven service cards'],[3250,'Industries, process'],[4350,'Three results'],[5100,'Blog and contact']],r:[[0,'The clover'],[1300,'Why CloverStone exists'],[3400,'Mission and vision'],[5000,'Services, one at a time']],note:'Both pages scrolled the same six screens, which is where the real page ends. Left: a full capture of cloverstone.ai on 1 Dec 2026. Right: a recording of my concept.'},
-   nums:[['11','1','Services on screen at once'],['0','1','Brand visuals on the page, logos aside'],['','4','Industries, one for each leaf of the clover']],
    moves:[{t:'One object instead of a template',d:'A glass clover sits next to the headline and stays with you down the page: it turns, drifts, goes dark with the section behind it.',w:'Ask someone what the site looked like an hour later and now there is an answer.',a:'clov-d1'},
     {t:'Eleven services, one at a time',d:'The real page lays out eleven equal cards. Here they are one list: the open line gets a sentence and a small diagram, the other ten stay as titles.',w:'A buyer scans eleven names in two seconds and reads only the one they came for.',a:'clov-d2'},
     {t:'The clover splits into four industries',d:'At “Built for Your Industry” the object comes apart into four leaves, one each for finance, retail, logistics and CPG.',w:'The logo stops being decoration and starts explaining the company.',a:'clov-d3'},
@@ -1079,7 +1066,7 @@ function C2(p){const c=p.c2,d=c.duel;return `<div class="c2">
    <div class="c2-side"><p class="c2-cap"><b>Before</b><span>${d.site} today</span><em class="c2-st"></em></p><div class="c2-win"><img class="c2-long" src="${CSI(d.long)}" alt="" decoding="async"></div></div>
    <div class="c2-side is-a"><p class="c2-cap"><b>After</b><span>My concept</span><em class="c2-st"></em></p><div class="c2-win"><video muted playsinline loop preload="metadata" poster="${CSI(d.vid+'-p')}" src="${CSI(d.vid,'mp4')}"></video></div></div>
    <div class="c2-bar"><span>Scroll <b class="c2-k">0</b> of ${d.n}</span><i><u></u></i><span class="c2-note">${d.note}</span></div></div>
-  <dl class="c2-nums">${c.nums.map((n,k)=>`<div class="rv" style="--k:${k}"><dd>${n[0]?`<s>${n[0]}</s><i>→</i>`:''}<span>${n[1]}</span></dd><dt>${n[2]}</dt></div>`).join('')}</dl>
+
   <div class="c2-moves">${c.moves.map((m,k)=>`<article class="c2-move rv"><div class="c2-txt"><span class="c2-n">${String(k+1).padStart(2,'0')}</span><h3>${m.t}</h3><p>${m.d}</p><p class="c2-w">${m.w}</p></div><div class="c2-vis"><img src="${CSI(m.a)}" alt="" width="1440" height="900" loading="lazy" decoding="async"></div></article>`).join('')}</div>
   <div class="c2-live rv"><p class="kicker">The concept, live</p><p class="c2-meta">${c.meta.join(' · ')}</p></div>
   <div class="ov-hero ov-site"><div class="bw"><div class="bw-bar"><span class="bw-dots"><i></i><i></i><i></i></span><span class="bw-url">${p.siteUrl}</span></div><div class="bw-view"><img class="bw-poster" src="img/t/${p.id}-poster.webp" alt="" loading="lazy" decoding="async"><iframe class="bw-frame" title="${p.name} live site" data-src="${p.site}"></iframe></div></div><button class="bw-live bw-big" type="button" data-site="${p.site}" data-url="${p.siteUrl}"><span>Explore the site</span><i>↗</i></button></div>
