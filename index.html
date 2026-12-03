@@ -2089,7 +2089,7 @@ document.addEventListener('click',e=>{if(!e.detail)return;const b=e.target.close
 
 /* ===== RECOMMENDATIONS — each key line comes up word by word as the scroll brings it to the middle of the screen, as the intro does ===== */
 (()=>{const qs=[...document.querySelectorAll('.rc-q')];if(!qs.length)return;const RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
- const Q=qs.map(q=>{const ws=q.textContent.trim().split(/\s+/);q.setAttribute('aria-label',q.textContent.trim());q.textContent='';const sp=ws.map((w,i)=>{const s=document.createElement('span');s.className='w';s.setAttribute('aria-hidden','true');s.textContent=w;q.appendChild(s);if(i<ws.length-1)q.appendChild(document.createTextNode(' '));return s});return {q,sp,n:-1}});
+ const Q=qs.map(q=>{const ws=q.textContent.trim().split(/\s+/);q.setAttribute('aria-label',q.textContent.trim());q.textContent='';const sp=ws.map((w,i)=>{const s=document.createElement('span');s.className='w';s.setAttribute('aria-hidden','true');s.textContent=i<ws.length-1?w+' ':w;q.appendChild(s);if(i<ws.length-1)q.appendChild(document.createTextNode(' '));return s});return {q,sp,n:-1}});
  if(RM){Q.forEach(o=>o.sp.forEach(s=>s.classList.add('on')));return}
  const f=()=>{const H=innerHeight;Q.forEach(o=>{const r=o.q.getBoundingClientRect();const p=Math.max(0,Math.min(1,(H*.92-r.top)/(H*.42)));const n=Math.floor(p*o.sp.length*1.02+.001);if(n!==o.n){o.n=n;o.sp.forEach((s,i)=>s.classList.toggle('on',i<n))}})};
  addEventListener('scroll',f,{passive:true});addEventListener('resize',f);if(typeof lenis!=='undefined'&&lenis)lenis.on('scroll',f);f()})();
